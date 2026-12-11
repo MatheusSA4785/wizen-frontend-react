@@ -1,0 +1,29 @@
+/*
+ * Define estilos CSS Module de propriedade de icon Button, mantendo escopo local para a composição visual correspondente.
+ */
+.button {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  min-width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  color: var(--color-text);
+  transition:
+    background var(--motion-fast) var(--ease-standard),
+    border-color var(--motion-fast) var(--ease-standard);
+}
+.button:hover:not(:disabled) {
+  background: var(--color-surface-2);
+  border-color: var(--color-border-strong);
+}
+.button:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: var(--focus-offset);
+}
+.button:disabled {
+  opacity: 0.55;
+}

@@ -1,0 +1,88 @@
+/*
+ * Define estilos CSS Module de propriedade de footer, mantendo escopo local para a composição visual correspondente.
+ */
+.footer {
+  width: 100%;
+  min-width: 0;
+  border-top: 1px solid var(--color-divider);
+}
+.surface {
+  background: var(--color-surface);
+  color: var(--color-text-secondary);
+}
+.brand {
+  background:
+    linear-gradient(rgba(3, 13, 30, 0.94), rgba(3, 13, 30, 0.97)),
+    url("../assets/fundo.jpg") center bottom / cover no-repeat,
+    var(--brand-surface-bg);
+  color: var(--brand-surface-fg-subtle);
+  border-top-color: rgba(255, 255, 255, 0.12);
+}
+.footerInner {
+  width: min(100%, var(--public-content-max));
+  min-height: 76px;
+  margin-inline: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4) var(--space-8);
+  padding: 18px clamp(20px, 5vw, 72px);
+}
+.footerCopy {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+.footerLogo {
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+}
+.footer p {
+  margin: 0;
+  font-size: 0.82rem;
+}
+.footer nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-1);
+}
+.footer nav button,
+.footer nav a {
+  min-height: 40px;
+  padding: 0.45rem 0.7rem;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  font-size: 0.8rem;
+  color: inherit;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+}
+.footer nav a:hover {
+  text-decoration: underline;
+}
+.brand nav button,
+.brand nav a {
+  color: var(--brand-surface-fg);
+}
+.brand nav button:hover,
+.brand nav a:hover {
+  background: rgba(255, 255, 255, 0.09);
+  color: var(--brand-surface-fg);
+}
+@media (max-width: 640px) {
+  .footerInner {
+    min-height: 88px;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    padding-block: 18px;
+  }
+  .footer nav {
+    justify-content: flex-start;
+  }
+}

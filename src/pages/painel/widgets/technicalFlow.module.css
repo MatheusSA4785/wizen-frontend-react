@@ -1,0 +1,54 @@
+/* WIZEN - Technical flow.
+   Generated from the approved modular refactor; each selector belongs to this responsibility only. */
+
+.safeObject {
+  max-height: 220px;
+  overflow: auto;
+  padding: 10px;
+  border-radius: 8px;
+  background: var(--brand-surface-slate);
+  color: var(--brand-terminal-fg);
+  font-size: 0.75rem;
+  white-space: pre-wrap;
+}
+
+.safeObject > div {
+  display: grid;
+  grid-template-columns: minmax(120px, 0.7fr) 1.3fr;
+  gap: 8px;
+  padding: 6px 0;
+  border-bottom: 1px solid rgba(219, 234, 254, 0.12);
+}
+
+.safeObject > div:last-child {
+  border-bottom: 0;
+}
+
+.safeObject strong {
+  color: var(--brand-terminal-key);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+
+.safeObject span {
+  color: var(--brand-terminal-value);
+  font-size: 0.75rem;
+  overflow-wrap: anywhere;
+}
+
+.safeObject::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.safeObject::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--wizen-primary) 35%, var(--wizen-border));
+}
+
+.safeObject {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}

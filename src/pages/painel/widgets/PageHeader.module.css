@@ -1,0 +1,51 @@
+/* WIZEN - layout owned by PageHeader. */
+@media (max-width: 899px) {
+  .pageHeader {
+    flex-direction: column;
+  }
+
+  .pageHeader p {
+    max-width: none;
+  }
+}
+@media (max-width: 599px) {
+  .pageHeader h1 {
+    font-size: 25px;
+  }
+
+  .pageHeader p {
+    font-size: 0.75rem;
+  }
+
+  .pageHeader {
+    margin-bottom: 16px;
+  }
+}
+
+.pageHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 22px;
+  margin-bottom: 24px;
+}
+
+.pageHeader h1 {
+  margin: 4px 0 0;
+  color: var(--wizen-text);
+  font-size: clamp(27px, 2.3vw, 36px);
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+}
+
+.pageHeader p {
+  max-width: 520px;
+  margin: 0;
+  padding: 10px 12px;
+  border-left: 3px solid var(--wizen-primary);
+  border-radius: 0 8px 8px 0;
+  background: var(--wizen-primary-soft);
+  color: var(--wizen-muted);
+  font-size: 12px;
+  line-height: 1.5;
+}

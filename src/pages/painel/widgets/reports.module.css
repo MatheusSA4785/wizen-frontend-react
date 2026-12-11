@@ -1,0 +1,434 @@
+/* WIZEN - Reports and charts.
+   Generated from the approved modular refactor; each selector belongs to this responsibility only. */
+
+.miniMetrics article {
+  padding: 18px;
+  border: 1px solid var(--wizen-border);
+  border-radius: 12px;
+  background: var(--wizen-surface);
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+}
+
+.miniMetrics span {
+  display: block;
+  color: var(--wizen-text-secondary);
+  font-size: 0.75rem;
+  font-weight: var(--weight-bold);
+}
+
+.miniMetrics strong {
+  display: block;
+  margin: 6px 0 2px;
+  font-size: 30px;
+  line-height: 1;
+  color: var(--wizen-text);
+}
+
+.reportBars {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.reportRow > div:first-child {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.75rem;
+}
+
+.reportTrack {
+  height: 10px;
+  margin-top: 5px;
+  border-radius: 999px;
+  background: var(--color-surface-3);
+  overflow: hidden;
+}
+
+.reportTrack span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--color-primary);
+}
+
+.reportTrack span[data-g="1"] {
+  background: var(--severity-1-accent);
+}
+
+.reportTrack span[data-g="2"] {
+  background: var(--severity-2-accent);
+}
+
+.reportTrack span[data-g="3"] {
+  background: var(--severity-3-accent);
+}
+
+.reportTrack span[data-g="4"] {
+  background: var(--severity-4-accent);
+}
+
+.reportTrack span[data-g="5"] {
+  background: var(--severity-5-accent);
+}
+
+.miniMetrics {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+@media (max-width: 599px) {
+  .miniMetrics {
+    grid-template-columns: 1fr;
+  }
+}
+
+.reportHeader {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 24px;
+  align-items: start;
+  margin-bottom: 16px;
+}
+
+.reportHeader p {
+  max-width: 760px;
+  margin: 8px 0 0;
+  color: var(--wizen-text-secondary);
+  line-height: 1.55;
+}
+
+.reportHeadlineMetrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(92px, 1fr));
+  gap: 8px;
+}
+
+.reportHeadlineMetrics article {
+  min-width: 92px;
+  padding: 10px 12px;
+  border: 1px solid var(--wizen-border);
+  border-radius: 10px;
+  background: var(--wizen-surface-subtle);
+}
+
+.reportHeadlineMetrics span,
+.reportHeadlineMetrics small {
+  display: block;
+  color: var(--wizen-text-secondary);
+  font-size: 0.75rem;
+  font-weight: var(--weight-bold);
+}
+
+.reportHeadlineMetrics strong {
+  display: block;
+  margin: 3px 0;
+  color: var(--wizen-text);
+  font-size: 20px;
+}
+
+.reportModeTabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 18px 0 4px;
+  padding: 4px;
+  width: fit-content;
+  max-width: 100%;
+  border: 1px solid var(--wizen-border);
+  border-radius: 12px;
+  background: var(--wizen-surface-subtle);
+}
+
+.reportModeTabs button {
+  min-height: 34px;
+  padding: 0 13px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--wizen-text-secondary);
+  font: inherit;
+  font-size: 0.75rem;
+  font-weight: var(--weight-bold);
+  cursor: pointer;
+}
+
+.reportModeTabs button[aria-selected="true"] {
+  background: var(--wizen-primary);
+  color: var(--color-on-primary);
+  box-shadow: 0 5px 14px
+    color-mix(in srgb, var(--wizen-primary) 22%, transparent);
+}
+
+.reportModeTabs button:focus-visible {
+  outline: 2px solid var(--wizen-focus);
+  outline-offset: 2px;
+}
+
+.reportRow > div:first-child span {
+  color: var(--wizen-text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.reportTrack span {
+  min-width: 0;
+  transition: width 0.24s ease;
+}
+
+.reportUnclassifiedBar {
+  background: var(--color-text-muted);
+}
+
+.enterpriseChartPanel,
+.optimizedReport {
+  margin-top: 16px;
+  padding: 16px;
+  border: 1px solid var(--wizen-border);
+  border-radius: 14px;
+  background: var(--wizen-surface-subtle);
+}
+
+.enterpriseChartIntro {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 18px;
+  margin-bottom: 10px;
+}
+
+.enterpriseChartIntro > div {
+  min-width: 0;
+}
+
+.enterpriseChartIntro strong,
+.enterpriseChartIntro span {
+  display: block;
+}
+
+.enterpriseChartIntro strong {
+  color: var(--wizen-text);
+  font-size: 12px;
+}
+
+.enterpriseChartIntro span {
+  margin-top: 3px;
+  color: var(--wizen-text-secondary);
+  font-size: 0.75rem;
+}
+
+.enterpriseChartIntro > strong {
+  color: var(--wizen-primary);
+  white-space: nowrap;
+}
+
+.enterpriseChartScroll {
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+}
+
+.enterpriseChart {
+  display: block;
+  width: 100%;
+  min-width: 520px;
+  min-height: 210px;
+}
+
+.enterpriseGridLine {
+  stroke: color-mix(in srgb, var(--wizen-border) 82%, transparent);
+  stroke-width: 1;
+}
+
+.enterpriseAxisLabel,
+.enterpriseCategory {
+  fill: var(--wizen-text-secondary);
+  font-family: inherit;
+  font-size: 0.75rem;
+}
+
+.enterpriseValue {
+  font-family: inherit;
+  font-size: 0.75rem;
+}
+
+.enterpriseValue {
+  fill: var(--wizen-text);
+  font-weight: var(--weight-bold);
+}
+
+.enterpriseLine {
+  fill: none;
+  stroke: var(--wizen-primary);
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.enterpriseArea {
+  fill: color-mix(in srgb, var(--wizen-primary) 14%, transparent);
+}
+
+.enterprisePoint {
+  stroke: var(--wizen-surface);
+  stroke-width: 3;
+  fill: var(--wizen-primary);
+}
+
+.enterprisePoint[data-g="1"],
+.compositionBar span[data-g="1"] {
+  fill: var(--severity-1-accent);
+  background: var(--severity-1-accent);
+}
+
+.enterprisePoint[data-g="2"],
+.compositionBar span[data-g="2"] {
+  fill: var(--severity-2-accent);
+  background: var(--severity-2-accent);
+}
+
+.enterprisePoint[data-g="3"],
+.compositionBar span[data-g="3"] {
+  fill: var(--severity-3-accent);
+  background: var(--severity-3-accent);
+}
+
+.enterprisePoint[data-g="4"],
+.compositionBar span[data-g="4"] {
+  fill: var(--severity-4-accent);
+  background: var(--severity-4-accent);
+}
+
+.enterprisePoint[data-g="5"],
+.compositionBar span[data-g="5"] {
+  fill: var(--severity-5-accent);
+  background: var(--severity-5-accent);
+}
+
+.compositionBar span[data-g="0"] {
+  background: var(--color-text-muted);
+}
+
+.compositionBar {
+  display: flex;
+  width: 100%;
+  min-height: 22px;
+  overflow: hidden;
+  border: 1px solid var(--wizen-border);
+  border-radius: 999px;
+  background: var(--wizen-surface);
+}
+
+.compositionBar span {
+  display: block;
+  min-width: 2px;
+  min-height: 22px;
+}
+
+.optimizedSeverityGrid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.optimizedSeverityGrid article {
+  position: relative;
+  min-width: 0;
+  padding: 12px;
+  overflow: hidden;
+  border: 1px solid var(--wizen-border);
+  border-radius: 11px;
+  background: var(--wizen-surface);
+}
+
+.optimizedSeverityGrid article::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 4px;
+  background: var(--color-text-muted);
+}
+
+.optimizedSeverityGrid article[data-g="1"]::before {
+  background: var(--severity-1-accent);
+}
+
+.optimizedSeverityGrid article[data-g="2"]::before {
+  background: var(--severity-2-accent);
+}
+
+.optimizedSeverityGrid article[data-g="3"]::before {
+  background: var(--severity-3-accent);
+}
+
+.optimizedSeverityGrid article[data-g="4"]::before {
+  background: var(--severity-4-accent);
+}
+
+.optimizedSeverityGrid article[data-g="5"]::before {
+  background: var(--severity-5-accent);
+}
+
+.optimizedSeverityGrid span,
+.optimizedSeverityGrid strong,
+.optimizedSeverityGrid small {
+  display: block;
+}
+
+.optimizedSeverityGrid span {
+  color: var(--wizen-text-secondary);
+  font-size: 0.75rem;
+  font-weight: var(--weight-bold);
+}
+
+.optimizedSeverityGrid strong {
+  margin: 4px 0;
+  color: var(--wizen-text);
+  font-size: 22px;
+  line-height: 1;
+}
+
+.optimizedSeverityGrid small {
+  overflow: hidden;
+  color: var(--wizen-text-secondary);
+  font-size: 0.75rem;
+  line-height: 1.35;
+  text-overflow: ellipsis;
+}
+
+@media (max-width: 899px) {
+  .reportHeader {
+    grid-template-columns: 1fr;
+  }
+
+  .reportHeadlineMetrics,
+  .optimizedSeverityGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .reportHeadlineMetrics,
+  .optimizedSeverityGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .reportModeTabs {
+    width: 100%;
+  }
+
+  .reportModeTabs button {
+    flex: 1 1 100%;
+  }
+
+  .enterpriseChartIntro {
+    flex-direction: column;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reportTrack span,
+  .reportModeTabs button {
+    transition: none;
+  }
+}

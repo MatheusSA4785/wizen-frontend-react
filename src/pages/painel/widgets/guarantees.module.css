@@ -1,0 +1,377 @@
+/* WIZEN - Warranties and coverage.
+   Generated from the approved modular refactor; each selector belongs to this responsibility only. */
+
+.planGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.planGrid article {
+  padding: 16px;
+  border-radius: 10px;
+}
+
+.planGrid span, .planGrid strong {
+  display: block;
+}
+
+.planGrid span {
+  color: var(--wizen-text-secondary);
+  font-size: 0.75rem;
+  font-weight: var(--weight-bold);
+  text-transform: uppercase;
+}
+
+.planGrid strong {
+  margin: 5px 0;
+  font-size: 22px;
+}
+
+.planGrid p {
+  margin: 0;
+  color: var(--wizen-text-secondary);
+  font-size: 0.75rem;
+  line-height: 1.5;
+}
+
+.featuredPlan {
+  box-shadow: inset 0 3px var(--wizen-primary);
+}
+
+.dataList {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.dataList > h3 {
+  margin: 0 0 2px;
+  font-size: 14px;
+}
+
+.dataCard p {
+  color: var(--wizen-text-secondary);
+  font-size: 0.75rem;
+  line-height: 1.5;
+}
+
+.formFieldFull {
+  grid-column: 1 / -1;
+}
+
+.compactList {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.compactList article {
+  justify-content: space-between;
+  border-radius: 8px;
+}
+
+.compactMeta {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+
+.compactMeta > span, .compactMeta > strong, .compactMeta > small {
+  display: block;
+  min-width: 0;
+  line-height: 1.4;
+  overflow-wrap: break-word;
+}
+
+.compactMeta > span {
+  font-size: 0.75rem;
+  color: var(--wizen-text-secondary);
+}
+
+.compactMeta > strong {
+  font-size: 0.75rem;
+  color: var(--wizen-text);
+}
+
+.compactMeta > small {
+  font-size: 0.75rem;
+  color: var(--wizen-text-secondary);
+}
+
+@media (max-width: 899px) {
+  .planGrid {
+    grid-template-columns: 1fr;
+  }
+
+}
+
+@media (max-width: 599px) {
+  .planGrid {
+    grid-template-columns: 1fr;
+  }
+
+}
+
+.paymentText {
+  display: grid;
+  gap: 0.2rem;
+}
+
+.paymentText span {
+  font-size: 0.78rem;
+}
+
+.paymentText strong {
+  font-size: 1rem;
+}
+
+.paymentLink {
+  color: var(--brand-primary);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.dataCard {
+  border-color: var(--wizen-widget-border);
+  border-radius: var(--wizen-widget-radius);
+  box-shadow: var(--wizen-widget-shadow);
+}
+
+.dataCard:hover, .warrantyPaymentBox:hover {
+  box-shadow: var(--wizen-widget-shadow-hover);
+}
+
+.dataCard > :first-child {
+  margin-top: 0;
+}
+
+.paymentLink:hover, .paymentLink:focus-visible {
+  color: var(--wizen-primary-strong);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.planGrid {
+  min-width: 0;
+}
+
+.planGrid article, .dataCard, .compactList article {
+  border: 1px solid color-mix(in srgb, var(--wizen-border) 82%, transparent);
+  background: var(--wizen-widget-muted-bg);
+}
+
+.warrantyPaymentBox {
+  position: relative;
+  overflow: hidden;
+  border-left: 4px solid var(--wizen-primary);
+}
+
+.warrantyPaymentBox::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 3px;
+  background: linear-gradient(90deg, var(--wizen-primary), var(--wizen-cyan));
+  opacity: .65;
+}
+
+.warrantyPaymentBox {
+  display: grid;
+  gap: 0.7rem;
+  min-width: 0;
+  padding: 0.85rem;
+  border: 1px solid rgba(37, 99, 235, 0.16);
+  border-radius: 1rem;
+  background: radial-gradient(circle at top right, color-mix(in srgb, var(--wizen-primary) 10%, transparent), transparent 12rem),
+    var(--wizen-surface);
+  box-shadow: 0 14px 32px rgba(15, 23, 42, 0.08);
+  border-color: color-mix(in srgb, var(--wizen-primary) 24%, var(--wizen-border));
+}
+
+.paymentText strong {
+  color: var(--wizen-text);
+}
+
+.paymentText span, .paymentText small {
+  color: var(--wizen-text-secondary);
+}
+
+.pixCode {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.pixCode {
+  display: block;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: normal;
+  border-radius: 0.75rem;
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  background: var(--wizen-input-bg);
+  padding: 0.55rem 0.7rem;
+  color: var(--wizen-text);
+  font-size: 0.75rem;
+}
+
+:root[data-theme="dark"] .dataCard, :root[data-theme="dark"] .warrantyPaymentBox, :root[data-theme="system"][data-system-theme="dark"] .dataCard, :root[data-theme="system"][data-system-theme="dark"] .warrantyPaymentBox {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--wizen-surface) 96%, var(--color-surface-3) 4%), var(--wizen-surface));
+}
+
+@media (max-width: 760px) {
+  .dataCard, .warrantyPaymentBox {
+    border-radius: 12px;
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dataCard, .warrantyPaymentBox {
+    transition: none;
+    transform: none;
+  }
+
+}
+
+.featuredPlan {
+  border-color: color-mix(in srgb, var(--wizen-primary) 42%, var(--wizen-border));
+  background: color-mix(in srgb, var(--wizen-primary) 8%, var(--wizen-surface));
+  color: var(--wizen-text);
+}
+
+.compactList article {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: stretch;
+  gap: 14px;
+  padding: 16px;
+}
+
+.compactList article > * {
+  min-width: 0;
+}
+
+.compactList article > div:first-child {
+  min-width: 0;
+}
+
+.compactActions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.compactActions > button {
+  min-width: 108px;
+}
+
+.compactList .warrantyPaymentBox {
+  grid-column: 1 / -1;
+  width: 100%;
+}
+
+.guaranteeActionRow {
+  display: flex;
+  align-items: center;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.guaranteeActionRow > button {
+  width: auto;
+  min-width: 190px;
+  flex: 0 1 auto;
+}
+
+.dataCard {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+  padding: 16px;
+}
+
+.dataCard > * {
+  min-width: 0;
+}
+
+.dataCard > p {
+  margin: 0;
+  overflow-wrap: break-word;
+}
+
+@media (max-width: 760px) {
+  .compactList article {
+    grid-template-columns: 1fr;
+  }
+
+  .compactActions {
+    justify-content: stretch;
+  }
+
+  .compactActions > button, .guaranteeActionRow > button {
+    width: 100%;
+    min-width: 0;
+  }
+
+}
+
+.warrantySearchToolbar {
+  display: grid;
+  grid-template-columns: minmax(280px, 1fr) minmax(190px, 260px) auto;
+  gap: 12px;
+  align-items: end;
+  margin: 20px 0 8px;
+  padding: 14px;
+  border: 1px solid var(--wizen-border);
+  border-radius: 16px;
+  background: var(--wizen-surface-subtle);
+}
+
+.warrantySearchToolbar > button {
+  min-height: 46px;
+  align-self: end;
+}
+
+.warrantyUserFilter {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(220px, 1fr) minmax(240px, 1fr);
+  gap: 12px;
+  align-items: end;
+  padding-top: 12px;
+  border-top: 1px solid var(--wizen-border);
+}
+
+.searchSummary {
+  min-height: 24px;
+  margin: 0 0 12px;
+  color: var(--wizen-muted);
+  font-size: 0.9rem;
+}
+
+@media (max-width: 760px) {
+  .warrantySearchToolbar {
+    grid-template-columns: 1fr;
+  }
+
+  .warrantySearchToolbar > button {
+    width: 100%;
+  }
+
+  .warrantyUserFilter {
+    grid-template-columns: 1fr;
+  }
+
+}
+
+.mutedHint {
+  color: var(--wizen-text-secondary);
+  font-size: 0.78rem;
+}

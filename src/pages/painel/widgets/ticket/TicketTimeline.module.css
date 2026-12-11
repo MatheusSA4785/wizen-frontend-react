@@ -1,0 +1,96 @@
+/* WIZEN - estilos de ownership de ticket/TicketTimeline. */
+
+.timeline {
+  padding: 16px;
+  border: 1px solid var(--wizen-border);
+}
+
+.timeline i {
+  width: 9px;
+  height: 9px;
+  margin-top: 4px;
+  border: 2px solid var(--wizen-primary);
+  border-radius: 50%;
+  background: var(--wizen-surface);
+}
+
+.timeline article:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  left: 4px;
+  top: 20px;
+  bottom: -8px;
+  width: 1px;
+  background: var(--wizen-primary-soft);
+}
+
+.timeline span,
+.timeline strong {
+  display: block;
+}
+
+.timeline span {
+  color: var(--wizen-text-secondary);
+  font-size: 0.75rem;
+}
+
+.timeline strong {
+  margin-top: 3px;
+  font-size: 0.75rem;
+}
+
+.timeline {
+  border-color: var(--wizen-widget-border);
+  border-radius: var(--wizen-widget-radius);
+  box-shadow: var(--wizen-widget-shadow);
+}
+
+.timeline {
+  background: linear-gradient(
+    180deg,
+    color-mix(
+      in srgb,
+      var(--wizen-surface) 98%,
+      var(--color-surface-raised) 2%
+    ),
+    var(--wizen-surface)
+  );
+}
+
+.timeline > :first-child {
+  margin-top: 0;
+}
+
+.timeline article {
+  position: relative;
+  display: grid;
+  grid-template-columns: 14px 1fr;
+  gap: 8px;
+  padding: 9px 0;
+  min-width: 0;
+}
+
+.timeline strong,
+.timeline span {
+  overflow-wrap: anywhere;
+}
+
+:root[data-theme="dark"] .timeline,
+:root[data-theme="system"][data-system-theme="dark"] .timeline {
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--wizen-surface) 96%, var(--color-surface-3) 4%),
+    var(--wizen-surface)
+  );
+}
+
+@media (max-width: 760px) {
+  .timeline {
+    border-radius: 12px;
+  }
+}
+
+.muted {
+  color: var(--wizen-text-secondary);
+  font-size: 0.75rem;
+}

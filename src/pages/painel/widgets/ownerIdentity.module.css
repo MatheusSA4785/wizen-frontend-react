@@ -1,0 +1,85 @@
+/* WIZEN - Explicit owner identity.
+   Generated from the approved modular refactor; each selector belongs to this responsibility only. */
+
+.ownerTableCell {
+  width: 24%;
+  min-width: 260px;
+  white-space: normal;
+}
+
+.ownerIdentity {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: 8px 12px;
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 10px 12px;
+  border: 1px solid var(--wizen-border);
+  border-radius: 11px;
+  background: var(--wizen-surface-subtle, var(--wizen-surface));
+}
+
+.ownerIdentityCompact {
+  padding: 7px 9px;
+  gap: 6px 9px;
+}
+
+.ownerIdentityLabel {
+  align-self: start;
+  min-width: 0;
+  white-space: normal;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  font-size: 0.75rem;
+  font-weight: var(--weight-bold);
+  line-height: 1.45;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--wizen-text-secondary);
+}
+
+.ownerIdentityBody {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 3px;
+  min-width: 0;
+  width: 100%;
+}
+
+.ownerIdentityBody strong, .ownerIdentityBody span, .ownerIdentityBody small {
+  display: block;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.ownerIdentityBody strong {
+  color: var(--wizen-text);
+  white-space: normal;
+  word-break: normal;
+  overflow-wrap: break-word;
+}
+
+.ownerIdentityBody span {
+  color: var(--wizen-text-secondary);
+  white-space: normal;
+  word-break: break-word;
+  overflow-wrap: break-word;
+}
+
+.ownerIdentityBody small {
+  color: var(--wizen-text-secondary);
+  white-space: nowrap;
+}
+
+@media (max-width: 760px) {
+  .ownerIdentity {
+    grid-template-columns: 1fr;
+  }
+
+ .ownerIdentityLabel {
+    white-space: normal;
+  }
+
+}

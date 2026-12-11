@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="index,follow">
+  <meta name="description" content="Política de cookies e armazenamento no navegador da plataforma WIZEN, fornecida por WIZEN SOLUCOES TECNOLOGICAS LTDA.">
+  <title>Cookies e Armazenamento no Navegador — WIZEN</title>
+  <style>
+    :root{color-scheme:light;--ink:#17243a;--muted:#56647a;--line:#dbe3ee;--bg:#f5f8fc;--brand:#173e72;--link:#155da8}
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.68 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+    main{max-width:940px;margin:36px auto;padding:0 22px 56px}
+    .doc{background:#fff;border:1px solid var(--line);border-radius:16px;padding:clamp(22px,4vw,48px);box-shadow:0 8px 28px rgba(20,45,78,.06)}
+    h1{font-size:clamp(1.8rem,4vw,2.5rem);line-height:1.2;color:var(--brand);margin:.1em 0 .5em}
+    h2{font-size:1.22rem;color:var(--brand);margin:2em 0 .5em}
+    p{color:#29384d;margin:.7em 0}
+    a{color:var(--link)}
+    .meta{color:var(--muted);font-size:.93rem}
+    .foot{margin-top:30px;padding-top:18px;border-top:1px solid var(--line);font-size:.92rem;color:var(--muted)}
+    code{background:#f1f4f8;padding:.12em .32em;border-radius:4px;overflow-wrap:anywhere}
+    @media(max-width:600px){main{margin:12px auto;padding:0 10px 28px}.doc{border-radius:10px;padding:20px 16px}}
+  </style>
+</head>
+<body>
+<main>
+<article class="doc">
+  <p class="meta"><a href="/">WIZEN</a> / Documentos legais</p>
+  <h1>Cookies e Armazenamento no Navegador</h1>
+  <p class="meta">Versão 1.1 · Atualizada em 13/11/2026</p>
+
+  <p>Esta Política explica como a plataforma WIZEN utiliza cookies e recursos de armazenamento disponíveis no navegador para viabilizar autenticação, proteger operações e guardar preferências de apresentação. A transparência sobre essas tecnologias permite que cada pessoa compreenda a diferença entre recursos indispensáveis à segurança e escolhas de conveniência visual, mantendo controle informado sobre a navegação.</p>
+
+  <h2>1. Identificação da plataforma e alcance desta Política</h2>
+  <p>A plataforma WIZEN é fornecida por <strong>WIZEN SOLUCOES TECNOLOGICAS LTDA</strong>, nome fantasia <strong>WIZEN SOLUCOES</strong>, pessoa jurídica de direito privado inscrita no CNPJ sob o nº <strong>54.777.129/0001-30</strong>, com endereço empresarial na Rua Estevão Remígio de Freitas, nº 2171, apartamento 202, bairro Santa Luzia, Limoeiro do Norte/CE, CEP 62932-008. A empresa disponibiliza o software utilizado por assistências técnicas para organizar contas, atendimentos, anexos, orçamentos, garantias e rotinas administrativas.</p>
+  <p>Esta Política disciplina as tecnologias utilizadas pelo domínio e pela aplicação WIZEN. Quando uma assistência técnica utiliza a plataforma em sua própria relação com consumidores, ela responde pelas decisões sobre os dados do atendimento e deve apresentar suas próprias informações de privacidade aos titulares. A WIZEN responde pelo funcionamento tecnológico da plataforma e pelo tratamento de dados realizado para suas finalidades próprias, conforme a Política de Privacidade.</p>
+
+  <h2>2. Cookies técnicos e funcionamento da sessão</h2>
+  <p>Cookies técnicos permitem que a aplicação reconheça a sessão autenticada e aplique controles de segurança durante a navegação. O cookie <code>wizen_access_token</code>, cujo nome pode ser ajustado pela configuração da aplicação, transporta a informação necessária à autenticação. O cookie <code>WIZEN_2FA_PENDING</code> dá suporte ao estado temporário de autenticação em duas etapas. Esses recursos são essenciais ao funcionamento das áreas protegidas e à continuidade dos procedimentos de autenticação.</p>
+  <p>O cookie <code>WIZEN-XSRF-TOKEN</code> auxilia na proteção contra falsificação de requisições entre sites, permitindo que o frontend apresente o valor de segurança exigido em operações autenticadas por cookie. Por sua finalidade, esse token precisa permanecer acessível ao código legítimo da aplicação, ao contrário dos cookies de autenticação e do desafio de autenticação em duas etapas, que são geridos com a proteção <code>HttpOnly</code>. Em ambiente HTTPS, o atributo <code>Secure</code> protege o envio dos cookies para conexões seguras, enquanto a política <code>SameSite</code> limita o envio em contextos de navegação entre sites.</p>
+  <p>O nome legado <code>token</code> é mantido apenas para compatibilidade técnica e permanece desabilitado por padrão. Sua menção nesta Política não significa que esse cookie seja utilizado na configuração ordinária da plataforma. A remoção ou o bloqueio de cookies essenciais pode encerrar a sessão, impedir o login ou limitar o acesso a funcionalidades protegidas; por essa razão, eles não são empregados para publicidade ou rastreamento comportamental, mas para executar o serviço solicitado e proteger a conta.</p>
+
+  <h2>3. Armazenamento local de preferências</h2>
+  <p>A WIZEN permite que a pessoa escolha se deseja manter preferências visuais apenas durante a sessão ou também em visitas futuras no mesmo navegador. Ao selecionar “Somente essenciais”, as preferências de apresentação permanecem em armazenamento temporário de sessão. Ao selecionar “Permitir preferências”, a aplicação pode conservar essas escolhas no <code>localStorage</code> do navegador. A decisão é lembrada localmente por meio da chave <code>wizen-browser-storage-consent-v1</code> e não é encaminhada ao backend.</p>
+  <p>As preferências de tema, contraste, densidade visual e movimento são mantidas pelas chaves <code>wizen-ui-preferences-v1</code>, no armazenamento persistente, ou <code>wizen-ui-preferences-session-v1</code>, no armazenamento de sessão. Esses mecanismos não são cookies: são recursos próprios do navegador, vinculados ao dispositivo e ao perfil de navegação utilizado. A escolha pode ser modificada a qualquer momento pelo comando “Preferências”, disponível no rodapé da aplicação, e também pode ser removida por meio das configurações de dados do site no navegador.</p>
+  <p>O armazenamento dessas preferências atende à conveniência de apresentação da interface, não cria um perfil publicitário e não é utilizado para inferir hábitos de consumo. Como a escolha permanece no próprio navegador, ela não é sincronizada automaticamente entre dispositivos ou navegadores diferentes.</p>
+
+  <h2>4. Analytics, publicidade e tecnologias de terceiros</h2>
+  <p>As funcionalidades descritas nesta Política não utilizam cookies de publicidade, pixels de anúncios ou ferramentas próprias de rastreamento comportamental. A operação da plataforma concentra-se na autenticação, na segurança e na persistência das preferências visuais escolhidas pela pessoa usuária. Essa opção reduz a coleta de informações não necessárias e mantém a experiência alinhada à finalidade operacional do sistema.</p>
+  <p>A plataforma possui integração técnica com provedores de pagamento, incluindo o Mercado Pago, que pode ser habilitada conforme a configuração comercial da operação. Quando a pessoa é direcionada a um ambiente externo para concluir uma transação, o provedor correspondente passa a aplicar suas próprias tecnologias, condições e avisos de privacidade. O tratamento realizado diretamente pelo terceiro é regido pelos documentos e controles desse fornecedor, sem transformar cookies essenciais da WIZEN em ferramentas de publicidade.</p>
+
+  <h2>5. Controle pelo usuário e contato</h2>
+  <p>A pessoa usuária pode rever sua escolha de armazenamento pelo recurso “Preferências”, limpar os dados do site ou administrar cookies nas configurações do navegador. O bloqueio de tecnologias essenciais pode afetar a autenticação e a segurança da sessão, mas não impede que o navegador seja configurado conforme as preferências individuais. A escolha de armazenamento persistente limita-se às preferências visuais descritas nesta Política e não representa autorização genérica para publicidade, analytics ou outras finalidades.</p>
+  <p>Questões sobre esta Política e solicitações relacionadas aos dados próprios da plataforma podem ser encaminhadas à <strong>WIZEN SOLUCOES TECNOLOGICAS LTDA</strong> pelo e-mail <a href="mailto:wizen.adm@gmail.com">wizen.adm@gmail.com</a> ou pelo telefone <a href="tel:+5588996005000">(88) 99600-5000</a>. A comunicação postal pode ser dirigida ao endereço empresarial indicado nesta página. Nos registros de atendimento conduzidos por uma assistência técnica cliente, a solicitação sobre cookies ou dados tratados no contexto daquele serviço também pode ser dirigida à própria assistência, que define as finalidades do atendimento.</p>
+
+  <h2>6. Relação com a proteção de dados pessoais</h2>
+  <p>O uso de cookies e armazenamento local deve respeitar os princípios de finalidade, adequação, necessidade, transparência, segurança e responsabilização previstos na legislação brasileira de proteção de dados. A interpretação desta Política considera a Lei nº 13.709/2018, o Marco Civil da Internet e as orientações da Autoridade Nacional de Proteção de Dados sobre cookies e tecnologias de rastreamento. A WIZEN aplica essas diretrizes de modo compatível com a natureza técnica da plataforma e com a distinção entre recursos essenciais e preferências facultativas.</p>
+  <p>Esta Política integra o conjunto de documentos legais da plataforma e deve ser interpretada em conjunto com a <a href="/legal/privacidade.html">Política de Privacidade</a> e os <a href="/legal/termos-de-uso.html">Termos de Uso</a>.</p>
+
+  <div class="foot">WIZEN SOLUCOES TECNOLOGICAS LTDA · CNPJ 54.777.129/0001-30 · Limoeiro do Norte/CE · Atualizada em 13/11/2026 · Contato: wizen.adm@gmail.com · (88) 99600-5000.</div>
+</article>
+</main>
+</body>
+</html>

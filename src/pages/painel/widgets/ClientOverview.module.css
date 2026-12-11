@@ -1,0 +1,289 @@
+/* WIZEN - estilos de ownership de ClientOverview. */
+
+.clientOverview {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.clientWelcome {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  padding: 22px;
+  border: 1px solid var(--color-border);
+  border-radius: 14px;
+  background: linear-gradient(
+    135deg,
+    var(--color-surface),
+    var(--color-primary-softer)
+  );
+}
+
+.clientWelcome h2 {
+  margin: 4px 0 7px;
+  font-size: 24px;
+}
+
+.clientWelcome p {
+  margin: 0;
+  max-width: 620px;
+  color: var(--wizen-text-secondary);
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.clientWelcome button {
+  min-height: 44px;
+  padding: 0 15px;
+  border: 1px solid var(--color-primary);
+  border-radius: 9px;
+  background: var(--color-primary);
+  color: var(--color-surface);
+  font: inherit;
+  font-size: 0.75rem;
+  font-weight: var(--weight-bold);
+  cursor: pointer;
+}
+
+.clientWelcome button:hover {
+  background: var(--color-info);
+  border-color: var(--color-info);
+}
+
+.clientGrid {
+  display: grid;
+  gap: 14px;
+}
+
+.currentTicket {
+  padding: 18px;
+  border: 1px solid var(--wizen-border);
+}
+
+.queueCard {
+  padding: 18px;
+}
+
+.deadlineCard,
+.noTicket {
+  padding: 18px;
+  border: 1px solid var(--wizen-border);
+}
+
+.currentTicket {
+  grid-row: span 2;
+}
+
+.currentTicket header {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.currentTicket header div {
+  display: flex;
+  flex-direction: column;
+}
+
+.currentTicket header span {
+  font-size: 0.75rem;
+  color: var(--wizen-text-secondary);
+}
+
+.currentTicket header strong {
+  font-size: 16px;
+}
+
+.currentTicket h3 {
+  margin: 16px 0 12px;
+  font-size: 18px;
+}
+
+.currentTicket > p,
+.queueCard p,
+.deadlineCard p,
+.noTicket p {
+  color: var(--wizen-text-secondary);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.ticketStats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.ticketStats div {
+  padding: 10px;
+  border-radius: 8px;
+}
+
+.ticketStats span,
+.ticketStats strong {
+  display: block;
+}
+
+.ticketStats span {
+  font-size: 0.75rem;
+}
+
+.ticketStats strong {
+  margin-top: 3px;
+  font-size: 0.75rem;
+}
+
+.currentTicket > button,
+.noTicket button {
+  min-height: 40px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--color-text);
+  color: var(--color-surface);
+  font: inherit;
+  font-size: 0.75rem;
+  font-weight: var(--weight-bold);
+  padding: 0 13px;
+  cursor: pointer;
+}
+
+.queueCard > strong {
+  display: block;
+  margin: 8px 0;
+  font-size: 38px;
+  color: var(--wizen-primary);
+}
+
+.queueCard b {
+  font-size: 0.75rem;
+}
+
+.deadlineCard {
+  background: var(--wizen-warning-soft);
+}
+
+.deadlineCard > span {
+  color: var(--color-warning);
+  font-size: 0.75rem;
+  font-weight: var(--weight-bold);
+}
+
+.deadlineCard > strong {
+  display: block;
+  margin-top: 6px;
+}
+
+@media (max-width: 899px) {
+  .clientGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .currentTicket {
+    grid-row: auto;
+  }
+}
+
+@media (max-width: 599px) {
+  .clientWelcome {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .clientWelcome button {
+    width: 100%;
+  }
+
+  .ticketStats {
+    grid-template-columns: 1fr;
+  }
+}
+
+.clientLocation {
+  grid-column: 1 / -1;
+}
+
+.queueCard {
+  border: 1px solid var(--wizen-line, var(--color-border));
+}
+
+.currentTicket,
+.queueCard,
+.deadlineCard,
+.noTicket {
+  border-color: var(--wizen-widget-border);
+  border-radius: var(--wizen-widget-radius);
+  box-shadow: var(--wizen-widget-shadow);
+}
+
+.currentTicket,
+.queueCard,
+.noTicket {
+  background: linear-gradient(
+    180deg,
+    color-mix(
+      in srgb,
+      var(--wizen-surface) 98%,
+      var(--color-surface-raised) 2%
+    ),
+    var(--wizen-surface)
+  );
+}
+
+.currentTicket:hover {
+  box-shadow: var(--wizen-widget-shadow-hover);
+}
+
+.clientLocation {
+  color: var(--wizen-text-secondary);
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.ticketStats {
+  min-width: 0;
+}
+
+.ticketStats div {
+  border: 1px solid color-mix(in srgb, var(--wizen-border) 82%, transparent);
+  background: var(--wizen-widget-muted-bg);
+}
+
+.ticketStats strong {
+  color: var(--wizen-text);
+}
+
+.ticketStats span {
+  color: var(--wizen-text-secondary);
+}
+
+:root[data-theme="dark"] .currentTicket,
+:root[data-theme="dark"] .queueCard,
+:root[data-theme="dark"] .noTicket,
+:root[data-theme="system"][data-system-theme="dark"] .currentTicket,
+:root[data-theme="system"][data-system-theme="dark"] .queueCard,
+:root[data-theme="system"][data-system-theme="dark"] .noTicket {
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--wizen-surface) 96%, var(--color-surface-3) 4%),
+    var(--wizen-surface)
+  );
+}
+
+@media (max-width: 760px) {
+  .currentTicket,
+  .queueCard,
+  .deadlineCard,
+  .noTicket {
+    border-radius: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .currentTicket {
+    transition: none;
+    transform: none;
+  }
+}

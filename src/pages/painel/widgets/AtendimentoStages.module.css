@@ -1,0 +1,162 @@
+/* WIZEN - estilos de ownership de AtendimentoStages. */
+
+.stageCompactHeader,
+.stageCompactEnds {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.stageCompactHeader span,
+.stageCompactEnds {
+  font-size: 0.75rem;
+  color: var(--wizen-text-secondary);
+}
+
+.stageCompactHeader strong {
+  font-size: 0.75rem;
+}
+
+.stageProgressTrack span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--color-primary), var(--color-info));
+}
+
+.stagesPanel {
+  padding: 16px;
+  border: 1px solid var(--wizen-border);
+}
+
+.mainStages {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-top: 12px;
+}
+
+.stageItem,
+.terminalStageItem {
+  display: grid;
+  grid-template-columns: 30px 1fr;
+  gap: 8px;
+  padding: 8px;
+  border-radius: 8px;
+}
+
+.stageItem[data-visited="true"],
+.terminalStageItem[data-visited="true"] {
+  background: var(--wizen-bg);
+}
+
+.stageItem[data-current="true"],
+.terminalStageItem[data-current="true"] {
+  border-color: var(--color-border-strong);
+  background: var(--wizen-primary-soft);
+}
+
+.terminalStageItem[data-terminal="true"] {
+  border-style: dashed;
+}
+
+.stageNumber {
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  border-radius: 8px;
+  background: var(--color-surface-3);
+  color: var(--wizen-text-secondary);
+  font-size: 0.75rem;
+  font-weight: var(--weight-bold);
+}
+
+.stageItem[data-visited="true"] .stageNumber,
+.terminalStageItem[data-visited="true"] .stageNumber {
+  background: var(--wizen-primary-soft);
+  color: var(--color-primary-strong);
+}
+
+.stageItem[data-current="true"] .stageNumber,
+.terminalStageItem[data-current="true"] .stageNumber {
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+.stageText strong,
+.stageText span {
+  display: block;
+}
+
+.stageText strong {
+  font-size: 0.75rem;
+}
+
+.stageText span {
+  margin-top: 2px;
+  color: var(--wizen-text-secondary);
+  font-size: 0.75rem;
+}
+
+.stagesPanel {
+  border-color: var(--wizen-widget-border);
+  border-radius: var(--wizen-widget-radius);
+  box-shadow: var(--wizen-widget-shadow);
+}
+
+.stagesPanel {
+  background: linear-gradient(
+    180deg,
+    color-mix(
+      in srgb,
+      var(--wizen-surface) 98%,
+      var(--color-surface-raised) 2%
+    ),
+    var(--wizen-surface)
+  );
+}
+
+.stageCompact,
+.stageItem,
+.terminalStageItem {
+  border: 1px solid color-mix(in srgb, var(--wizen-border) 70%, transparent);
+}
+
+.stageCompact {
+  margin: 13px 0;
+  padding: 11px;
+  border-radius: 9px;
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--wizen-primary-soft) 70%, var(--wizen-surface)),
+    var(--wizen-surface)
+  );
+}
+
+.stageProgressTrack {
+  height: 6px;
+  margin: 8px 0;
+  border-radius: 999px;
+  background: color-mix(
+    in srgb,
+    var(--wizen-border) 50%,
+    var(--wizen-surface-subtle)
+  );
+  overflow: hidden;
+}
+
+:root[data-theme="dark"] .stagesPanel,
+:root[data-theme="system"][data-system-theme="dark"] .stagesPanel {
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--wizen-surface) 96%, var(--color-surface-3) 4%),
+    var(--wizen-surface)
+  );
+}
+
+@media (max-width: 760px) {
+  .stagesPanel {
+    border-radius: 12px;
+  }
+}

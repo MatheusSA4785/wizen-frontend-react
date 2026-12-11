@@ -1,0 +1,55 @@
+/*
+ * Define tokens CSS de semantic consumidos pela fundação visual e pelos temas do design system.
+ */
+:root {
+  --color-success: #087a55;
+  --color-warning: #8a5b00;
+  --color-danger: #b4232c;
+  --color-info: #126a9b;
+  --success: var(--color-success);
+  --warning: var(--color-warning);
+  --danger: var(--color-danger);
+  --info: var(--color-info);
+
+  --color-on-primary: #ffffff;
+  --color-on-danger: #ffffff;
+  --color-on-success: #ffffff;
+  --color-on-warning: #201400;
+  --color-on-info: #ffffff;
+  --color-primary-border-mix: #081526;
+  --color-danger-border-mix: #401010;
+  --color-danger-text-strong: #991b1b;
+  --focus-offset: 3px;
+  --focus-ring: 0 0 0 3px
+    color-mix(in srgb, var(--color-primary) 26%, transparent);
+}
+
+:root[data-density="compact"] {
+  --density: 0.9;
+  --control-height: 40px;
+}
+:root[data-density="comfortable"] {
+  --density: 1;
+  --control-height: 44px;
+}
+
+:root[data-contrast="high"] {
+  --color-border: #65788e;
+  --color-border-strong: #2e4056;
+  --color-text-secondary: #263a51;
+  --color-text-muted: #334a66;
+  --color-text-2: var(--color-text-secondary);
+  --color-text-3: var(--color-text-muted);
+  --focus-ring: 0 0 0 4px
+    color-mix(in srgb, var(--color-primary) 38%, transparent);
+}
+
+:root[data-theme="dark"][data-contrast="high"],
+:root[data-theme="system"][data-system-theme="dark"][data-contrast="high"] {
+  --color-border: #8195ae;
+  --color-border-strong: #b8c6d7;
+  --color-text-secondary: #e1e8f1;
+  --color-text-muted: #c8d5e5;
+  --color-text-2: var(--color-text-secondary);
+  --color-text-3: var(--color-text-muted);
+}

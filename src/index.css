@@ -1,0 +1,112 @@
+/*
+ * Compõe os estilos globais, tokens e regras de base carregados no bootstrap da aplicação.
+ */
+@import "./design-system/tokens/foundation.css";
+@import "./design-system/tokens/semantic.css";
+@import "./design-system/tokens/light.css";
+@import "./design-system/tokens/dark.css";
+@import "./design-system/tokens/severity.css";
+@import "./design-system/tokens/brand-surfaces.css";
+@import "./design-system/tokens/compatibility.css";
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  min-width: 320px;
+  min-height: 100%;
+  background: var(--color-bg);
+  scroll-behavior: smooth;
+  scrollbar-gutter: stable;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+#root { min-height: 100vh; min-height: 100dvh; }
+
+img, picture, svg, video, canvas { display: block; max-width: 100%; }
+svg { overflow: visible; }
+
+button, input, select, textarea { font: inherit; letter-spacing: normal; }
+button { color: inherit; }
+button:not(:disabled) { cursor: pointer; }
+button:disabled { cursor: not-allowed; }
+input, select, textarea { color: var(--color-text); }
+input::placeholder, textarea::placeholder { color: var(--color-text-3); opacity: 1; }
+
+a { color: inherit; text-underline-offset: .16em; }
+button, a { -webkit-tap-highlight-color: transparent; }
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+[tabindex]:not([tabindex="-1"]):focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--color-primary) 28%, transparent);
+  color: var(--color-text);
+}
+
+.wizenPreferenceGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+
+.wizenFormStack {
+  display: grid;
+  gap: var(--space-4);
+  min-width: 0;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+:root[data-motion="reduced"] *,
+:root[data-motion="reduced"] *::before,
+:root[data-motion="reduced"] *::after {
+  scroll-behavior: auto;
+  animation-duration: .01ms;
+  animation-iteration-count: 1;
+  transition-duration: .01ms;
+}
+
+@media (max-width: 599px) {
+  .wizenPreferenceGrid { grid-template-columns: 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: .01ms;
+    animation-iteration-count: 1;
+    transition-duration: .01ms;
+    scroll-behavior: auto;
+  }
+}
+
+@media (forced-colors: active) {
+  button, input, select, textarea { forced-color-adjust: auto; }
+}

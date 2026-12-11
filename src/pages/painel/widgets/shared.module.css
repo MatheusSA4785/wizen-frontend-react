@@ -1,0 +1,745 @@
+/* WIZEN - Shared panel primitives.
+   Generated from the approved modular refactor; each selector belongs to this responsibility only. */
+
+.gravityBadge, .pendingBadge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: var(--weight-bold);
+  line-height: 1.2;
+  text-transform: none;
+}
+
+.statusBadge {
+  justify-content: center;
+  gap: 5px;
+  line-height: 1.2;
+  text-transform: none;
+}
+
+.environmentBadge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: var(--weight-bold);
+  line-height: 1.2;
+  text-transform: none;
+}
+
+.gravityBadge {
+  padding: 6px 8px;
+  border: 1px solid transparent;
+}
+
+.gravityBadge[data-g="1"] {
+  background: var(--severity-1-bg);
+  color: var(--severity-1-fg);
+  border-color: var(--severity-1-border);
+}
+
+.gravityBadge[data-g="2"] {
+  background: var(--severity-2-bg);
+  color: var(--severity-2-fg);
+  border-color: var(--severity-2-border);
+}
+
+.gravityBadge[data-g="3"] {
+  background: var(--severity-3-bg);
+  color: var(--severity-3-fg);
+  border-color: var(--severity-3-border);
+}
+
+.gravityBadge[data-g="4"] {
+  background: var(--severity-4-bg);
+  color: var(--severity-4-fg);
+  border-color: var(--severity-4-border);
+}
+
+.gravityBadge[data-g="5"] {
+  background: var(--severity-5-bg);
+  color: var(--severity-5-fg);
+  border-color: var(--severity-5-border);
+}
+
+.environmentBadge {
+  padding: 6px 9px;
+  background: var(--wizen-warning-soft);
+  color: var(--wizen-warning);
+  border: 1px solid color-mix(in srgb, var(--wizen-warning) 36%, var(--wizen-border));
+  letter-spacing: 0.08em;
+}
+
+.moduleStack {
+  flex-direction: column;
+}
+
+.primaryButton {
+  min-height: 44px;
+  padding: 0 15px;
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.primaryButton:hover:not(:disabled) {
+  background: var(--wizen-primary-hover);
+  border-color: var(--wizen-primary-hover);
+}
+
+.domainCard {
+  padding: 20px;
+  border: 1px solid var(--wizen-border);
+}
+
+.domainCard h3 {
+  margin: 4px 0 8px;
+  color: var(--wizen-text);
+}
+
+.domainCard h3 {
+  font-size: 17px;
+}
+
+.modulePanel > p {
+  margin: 0 0 14px;
+  font-size: 12px;
+}
+
+.domainCard > p {
+  margin: 0 0 14px;
+  color: var(--wizen-text-secondary);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.dataCardHeader, .domainHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.dataCardHeader > div {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.dataCardHeader span {
+  color: var(--wizen-text-secondary);
+  font-size: 0.75rem;
+}
+
+.dataCardHeader strong {
+  font-size: 12px;
+}
+
+.dataCardHeader strong, .dataCardHeader span {
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+.statusBadge {
+  flex: 0 0 auto;
+}
+
+.actionForm label {
+  flex-direction: column;
+}
+
+.actionForm input {
+  width: 100%;
+  min-height: 42px;
+  padding: 10px;
+  border: 1px solid var(--wizen-border);
+  border-radius: 8px;
+  background: var(--wizen-surface);
+  color: var(--wizen-text);
+  font: inherit;
+  font-size: 12px;
+}
+
+.actionForm textarea {
+  font: inherit;
+}
+
+.actionRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.dangerButton {
+  min-height: 42px;
+  padding: 0 13px;
+  font: inherit;
+  font-size: 0.75rem;
+  cursor: pointer;
+}
+
+.primaryButton:disabled, .dangerButton:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.inlineNotice, .errorBox {
+  padding: 11px 13px;
+  font-size: 0.75rem;
+  line-height: 1.5;
+}
+
+.emptyState, .loadingLine {
+  line-height: 1.5;
+}
+
+.errorBox button {
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-weight: var(--weight-bold);
+  cursor: pointer;
+}
+
+.detailGrid small {
+  display: block;
+}
+
+.detailGrid small {
+  color: var(--wizen-text-secondary);
+  font-size: 0.75rem;
+}
+
+.sectionTitle {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.sectionTitle h3 {
+  margin: 0;
+  font-size: 14px;
+}
+
+.sectionTitle p {
+  margin: 3px 0 0;
+  color: var(--wizen-text-secondary);
+  font-size: 0.75rem;
+}
+
+.sectionTitle > span {
+  color: var(--wizen-text-secondary);
+  font-size: 0.75rem;
+}
+
+.domainHeader {
+  margin-bottom: 10px;
+}
+
+.sandboxBox {
+  display: grid;
+  gap: 10px;
+  margin-top: 10px;
+  padding: 16px;
+  border: 1px solid var(--wizen-border);
+}
+
+.sandboxBox p {
+  margin: 0;
+  color: var(--wizen-text-secondary);
+  font-size: 0.75rem;
+  line-height: 1.5;
+}
+
+.sandboxBox code {
+  display: block;
+  max-height: 100px;
+  overflow: auto;
+  padding: 8px;
+  border-radius: 7px;
+  background: var(--wizen-surface);
+  white-space: pre-wrap;
+  font-size: 0.75rem;
+}
+
+.controlHint {
+  font-size: 0.75rem;
+}
+
+@media (max-width: 599px) {
+
+  .detailGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .actionRow {
+    flex-direction: column;
+  }
+
+  .actionRow > * {
+    width: 100%;
+  }
+
+}
+
+.actionForm select {
+  font: inherit;
+}
+
+.eyebrow {
+  display: block;
+  color: var(--wizen-primary);
+  font-size: 0.75rem;
+  font-weight: var(--weight-bold);
+  text-transform: uppercase;
+  letter-spacing: .16em;
+}
+
+.moduleStack {
+  display: grid;
+  gap: 20px;
+}
+
+.modulePanel {
+  border: 1px solid var(--wizen-line);
+}
+
+.modulePanel {
+  padding: clamp(22px, 2.3vw, 30px);
+  overflow: hidden;
+}
+
+.modulePanel h2 {
+  font-size: clamp(20px, 1.65vw, 26px);
+  margin: 7px 0 7px;
+  color: var(--wizen-text);
+  line-height: 1.2;
+  letter-spacing: -.025em;
+}
+
+.modulePanel > p {
+  max-width: 760px;
+  color: var(--wizen-muted);
+  line-height: 1.65;
+}
+
+.primaryButton, .dangerButton {
+  border-radius: 11px;
+  font-weight: var(--weight-bold);
+}
+
+.primaryButton {
+  border: 1px solid var(--color-primary-active);
+  background: var(--wizen-primary);
+  color: var(--color-on-primary);
+  box-shadow: 0 7px 18px rgba(37,99,235,.2);
+}
+
+.primaryButton:hover:not(:disabled) {
+  box-shadow: 0 10px 24px rgba(37,99,235,.26);
+  transform: translateY(-1px);
+}
+
+.dangerButton {
+  border: 1px solid color-mix(in srgb, var(--wizen-danger) 34%, var(--wizen-border));
+  background: var(--wizen-surface);
+  color: var(--wizen-danger);
+  border-color: color-mix(in srgb, var(--wizen-danger) 34%, var(--wizen-border));
+}
+
+.dangerButton:hover:not(:disabled) {
+  background: var(--wizen-danger-soft);
+  border-color: color-mix(in srgb, var(--wizen-danger) 48%, var(--wizen-border));
+}
+
+.modulePanel label, .actionForm label {
+  color: var(--wizen-text-secondary);
+  font-size: 0.75rem;
+  font-weight: var(--weight-bold);
+  letter-spacing: .015em;
+}
+
+.modulePanel input:not([type="checkbox"]):not([type="radio"]), .modulePanel select {
+  width: 100%;
+  min-height: 44px;
+  padding: 0 13px;
+  border: 1px solid var(--wizen-line-strong);
+  border-radius: 10px;
+  outline: 0;
+  background: var(--wizen-surface);
+  color: var(--wizen-text);
+  font-size: 13px;
+  font-weight: var(--weight-medium);
+  box-shadow: inset 0 1px 2px rgba(15,23,42,.025);
+  transition: border-color .16s ease, box-shadow .16s ease, background .16s ease;
+}
+
+.modulePanel textarea {
+  width: 100%;
+  padding: 0 13px;
+  border: 1px solid var(--wizen-line-strong);
+  border-radius: 10px;
+  outline: 0;
+  background: var(--wizen-surface);
+  color: var(--wizen-text);
+  font-size: 13px;
+  font-weight: var(--weight-medium);
+  box-shadow: inset 0 1px 2px rgba(15,23,42,.025);
+  transition: border-color .16s ease, box-shadow .16s ease, background .16s ease;
+}
+
+.actionForm input:not([type="checkbox"]):not([type="radio"]), .actionForm select {
+  width: 100%;
+  min-height: 44px;
+  padding: 0 13px;
+  border: 1px solid var(--wizen-line-strong);
+  border-radius: 10px;
+  outline: 0;
+  background: var(--wizen-surface);
+  color: var(--wizen-text);
+  font-size: 13px;
+  font-weight: var(--weight-medium);
+  box-shadow: inset 0 1px 2px rgba(15,23,42,.025);
+  transition: border-color .16s ease, box-shadow .16s ease, background .16s ease;
+}
+
+.actionForm textarea {
+  width: 100%;
+  padding: 0 13px;
+  border: 1px solid var(--wizen-line-strong);
+  border-radius: 10px;
+  outline: 0;
+  background: var(--wizen-surface);
+  color: var(--wizen-text);
+  font-size: 13px;
+  font-weight: var(--weight-medium);
+  box-shadow: inset 0 1px 2px rgba(15,23,42,.025);
+  transition: border-color .16s ease, box-shadow .16s ease, background .16s ease;
+}
+
+.modulePanel textarea, .actionForm textarea {
+  min-height: 92px;
+  padding-block: 11px;
+  resize: vertical;
+}
+
+.modulePanel input:focus, .modulePanel select:focus, .modulePanel textarea:focus, .actionForm input:focus, .actionForm select:focus, .actionForm textarea:focus {
+  border-color: var(--wizen-focus);
+  box-shadow: var(--wizen-ring, 0 0 0 3px rgba(37,99,235,.15));
+}
+
+.detailGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0,1fr));
+  gap: 10px;
+  margin: 14px 0 0;
+}
+
+.detailGrid > div {
+  padding: 13px 14px;
+  border: 1px solid var(--wizen-border);
+  border-radius: 12px;
+  background: var(--wizen-surface);
+  min-width: 0;
+}
+
+.detailGrid span, .detailGrid strong {
+  display: block;
+}
+
+.detailGrid span {
+  color: var(--wizen-text-secondary);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  font-weight: var(--weight-bold);
+  letter-spacing: .035em;
+}
+
+.detailGrid strong {
+  margin: 4px 0;
+  font-size: 12px;
+  margin-top: 5px;
+  overflow-wrap: anywhere;
+}
+
+.actionForm {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  align-content: start;
+  gap: 14px 16px;
+  margin-top: 16px;
+  padding: 16px;
+  border: 1px solid var(--wizen-border);
+  border-radius: 13px;
+  background: var(--wizen-surface);
+}
+
+.actionForm > * {
+  min-width: 0;
+}
+
+.actionForm h4 {
+  grid-column: 1/-1;
+  margin: 0 0 2px;
+  color: var(--wizen-text);
+  font-size: 12px;
+}
+
+.actionForm label {
+  display: grid;
+  gap: 6px;
+}
+
+.actionForm textarea, .actionForm label:has(textarea) {
+  grid-column: 1/-1;
+}
+
+.actionForm > button {
+  justify-self: start;
+  min-height: 40px;
+  padding: 0 14px;
+}
+
+.emptyState {
+  border: 1px dashed var(--wizen-border-strong);
+  color: var(--wizen-text-tertiary);
+  display: grid;
+  place-items: center;
+  min-height: 112px;
+  padding: 20px;
+  font-size: 0.75rem;
+  text-align: center;
+}
+
+.loadingLine {
+  color: var(--wizen-text-secondary);
+  padding: 18px;
+  font-size: 0.75rem;
+  text-align: center;
+}
+
+@media (max-width: 680px) {
+  .modulePanel {
+    padding: 18px 15px;
+    border-radius: 15px;
+  }
+
+  .detailGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .actionForm {
+    grid-template-columns: 1fr;
+    padding: 13px;
+  }
+
+  .actionForm h4, .actionForm textarea, .actionForm label:has(textarea) {
+    grid-column: 1;
+  }
+
+  .statusBadge {
+    align-self: flex-start;
+  }
+
+}
+
+.modulePanel, .domainCard {
+  border-color: var(--wizen-widget-border);
+  border-radius: var(--wizen-widget-radius);
+  box-shadow: var(--wizen-widget-shadow);
+}
+
+.sandboxBox {
+  border-radius: var(--wizen-widget-radius);
+  box-shadow: var(--wizen-widget-shadow);
+}
+
+.modulePanel, .domainCard {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--wizen-surface) 98%, var(--color-surface-raised) 2%), var(--wizen-surface));
+}
+
+.modulePanel:hover, .domainCard:hover {
+  box-shadow: var(--wizen-widget-shadow-hover);
+}
+
+.modulePanel > :first-child, .domainCard > :first-child {
+  margin-top: 0;
+}
+
+.modulePanel :is(input, select, textarea), .domainCard :is(input, select, textarea), .actionForm :is(input, select, textarea) {
+  min-width: 0;
+  border-color: var(--wizen-border);
+  background: var(--wizen-input-bg);
+  color: var(--wizen-text);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.55);
+}
+
+.modulePanel :is(input, select, textarea):focus-visible, .domainCard :is(input, select, textarea):focus-visible, .actionForm :is(input, select, textarea):focus-visible {
+  outline: none;
+  border-color: var(--wizen-focus);
+  box-shadow: 0 0 0 3px var(--wizen-focus-soft);
+}
+
+.actionRow > button, .primaryButton, .dangerButton {
+  min-width: max-content;
+  transition: transform .16s ease,
+    box-shadow .16s ease,
+    border-color .16s ease,
+    background-color .16s ease,
+    color .16s ease;
+}
+
+.actionRow > button:not(:disabled):hover, .primaryButton:not(:disabled):hover, .dangerButton:not(:disabled):hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 24px rgba(15, 23, 42, .10);
+}
+
+.statusBadge {
+  max-width: 100%;
+  white-space: normal;
+  text-align: center;
+  border-width: 1px;
+}
+
+.gravityBadge, .pendingBadge, .environmentBadge {
+  min-height: 24px;
+  max-width: 100%;
+  white-space: normal;
+  text-align: center;
+  border-width: 1px;
+}
+
+.statusBadge {
+  padding: 0 10px;
+  background: color-mix(in srgb, var(--wizen-primary-soft) 86%, var(--wizen-surface) 14%);
+  color: var(--wizen-primary-strong);
+  border: 1px solid color-mix(in srgb, var(--wizen-primary) 26%, var(--wizen-border));
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: var(--weight-bold);
+  border-color: color-mix(in srgb, var(--wizen-primary) 26%, var(--wizen-border));
+}
+
+.pendingBadge {
+  padding: 6px 8px;
+  background: var(--wizen-widget-muted-bg);
+  color: var(--wizen-text-secondary);
+  border: 1px solid var(--wizen-border);
+}
+
+.detailGrid {
+  min-width: 0;
+}
+
+.sandboxBox {
+  position: relative;
+  overflow: hidden;
+  border-left: 4px solid var(--wizen-primary);
+}
+
+.sandboxBox::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 3px;
+  background: linear-gradient(90deg, var(--wizen-primary), var(--wizen-cyan));
+  opacity: .65;
+}
+
+.sandboxBox {
+  border-color: color-mix(in srgb, var(--wizen-warning) 36%, var(--wizen-border));
+  background: var(--wizen-warning-soft);
+  border-left-color: var(--wizen-warning);
+}
+
+.dataCardHeader strong {
+  color: var(--wizen-text);
+}
+
+.controlHint {
+  color: var(--wizen-text-secondary);
+}
+
+.sandboxBox code {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.errorBox, .inlineNotice, .emptyState, .loadingLine {
+  border-radius: var(--wizen-radius-md);
+}
+
+.errorBox {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  border: 1px solid color-mix(in srgb, var(--wizen-danger) 34%, var(--wizen-border));
+  background: var(--wizen-danger-soft);
+  color: var(--wizen-danger);
+  border-color: color-mix(in srgb, var(--wizen-danger) 35%, var(--wizen-border));
+}
+
+.inlineNotice {
+  border: 1px solid color-mix(in srgb, var(--wizen-primary) 28%, var(--wizen-border));
+  background: var(--wizen-primary-soft);
+  color: var(--wizen-primary-strong);
+  border-color: color-mix(in srgb, var(--wizen-primary) 28%, var(--wizen-border));
+}
+
+.emptyState, .loadingLine {
+  background: var(--wizen-widget-muted-bg);
+}
+
+:root[data-theme="dark"] .modulePanel, :root[data-theme="dark"] .domainCard, :root[data-theme="system"][data-system-theme="dark"] .modulePanel, :root[data-theme="system"][data-system-theme="dark"] .domainCard {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--wizen-surface) 96%, var(--color-surface-3) 4%), var(--wizen-surface));
+}
+
+@media (max-width: 760px) {
+  .modulePanel, .domainCard, .sandboxBox {
+    border-radius: 12px;
+  }
+
+  .actionRow {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+
+  .actionRow > button, .primaryButton, .dangerButton {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .dataCardHeader, .domainHeader, .sectionTitle {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .modulePanel, .domainCard, .actionRow > button, .primaryButton, .dangerButton {
+    transition: none;
+    transform: none;
+  }
+
+}
+
+.detailGrid strong {
+  color: var(--wizen-text);
+}
+

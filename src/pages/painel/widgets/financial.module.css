@@ -1,0 +1,199 @@
+/* WIZEN - Financial and budgets.
+   Generated from the approved modular refactor; each selector belongs to this responsibility only. */
+
+.financialSummary {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 7px;
+}
+
+.financialSummary > div {
+  padding: 9px;
+  border-radius: 8px;
+}
+
+.financialSummary span, .financialSummary strong {
+  display: block;
+}
+
+.financialSummary span {
+  font-size: 0.75rem;
+}
+
+.financialSummary strong {
+  margin-top: 3px;
+  font-size: 0.75rem;
+}
+
+.financialSummary > p {
+  grid-column: 1/-1;
+  margin: 0;
+  color: var(--wizen-text-secondary);
+  font-size: 0.75rem;
+}
+
+.historyAccordion {
+  margin-top: 10px;
+  padding: 10px;
+  border-radius: 8px;
+  background: var(--wizen-bg);
+  font-size: 0.75rem;
+}
+
+.historyAccordion > div {
+  display: flex;
+  justify-content: space-between;
+  padding: 6px 0;
+  border-top: 1px solid var(--wizen-border);
+}
+
+.paymentBox {
+  display: grid;
+  gap: 12px;
+  margin-top: 10px;
+  padding: 16px;
+  border: 1px solid var(--wizen-border);
+}
+
+.paymentBox p {
+  margin: 0;
+  color: var(--wizen-text-secondary);
+  font-size: 0.75rem;
+  line-height: 1.5;
+}
+
+@media (max-width: 599px) {
+  .financialSummary {
+    grid-template-columns: 1fr;
+  }
+
+}
+
+.paymentBox {
+  border-color: var(--wizen-widget-border);
+  border-radius: var(--wizen-widget-radius);
+  box-shadow: var(--wizen-widget-shadow);
+}
+
+.paymentBox {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--wizen-surface) 98%, var(--color-surface-raised) 2%), var(--wizen-surface));
+}
+
+.financialSummary {
+  min-width: 0;
+}
+
+.financialSummary > div {
+  border: 1px solid color-mix(in srgb, var(--wizen-border) 82%, transparent);
+  background: var(--wizen-widget-muted-bg);
+}
+
+.paymentBox {
+  position: relative;
+  overflow: hidden;
+  border-left: 4px solid var(--wizen-primary);
+}
+
+.paymentBox::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 3px;
+  background: linear-gradient(90deg, var(--wizen-primary), var(--wizen-cyan));
+  opacity: .65;
+}
+
+.financialSummary strong {
+  color: var(--wizen-text);
+}
+
+.financialSummary span {
+  color: var(--wizen-text-secondary);
+}
+
+:root[data-theme="dark"] .paymentBox, :root[data-theme="system"][data-system-theme="dark"] .paymentBox {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--wizen-surface) 96%, var(--color-surface-3) 4%), var(--wizen-surface));
+}
+
+@media (max-width: 760px) {
+  .paymentBox {
+    border-radius: 12px;
+  }
+
+}
+
+.budgetForm {
+  display: grid;
+  grid-template-columns: minmax(170px, .8fr) minmax(220px, 1fr) minmax(280px, 1.45fr);
+  align-items: start;
+  gap: 16px;
+  min-width: 0;
+}
+
+.budgetValueField, .budgetValidityField, .budgetDescriptionField, .budgetNotesField {
+  min-width: 0;
+}
+
+.budgetDescriptionField {
+  grid-column: 3;
+  grid-row: 1 / span 2;
+}
+
+.budgetDescriptionField textarea {
+  min-height: 172px;
+}
+
+.budgetNotesField {
+  grid-column: 1 / span 2;
+}
+
+.budgetNotesField textarea {
+  min-height: 104px;
+}
+
+.budgetForm :is(input, textarea) {
+  min-width: 0;
+  background: var(--wizen-input-bg);
+  color: var(--wizen-text);
+}
+
+@media (max-width: 899px) {
+  .budgetForm {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .budgetDescriptionField, .budgetNotesField {
+    grid-column: 1 / -1;
+    grid-row: auto;
+  }
+
+  .budgetDescriptionField textarea, .budgetNotesField textarea {
+    min-height: 112px;
+  }
+
+}
+
+@media (max-width: 599px) {
+  .budgetForm {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .budgetDescriptionField, .budgetNotesField {
+    grid-column: 1;
+  }
+
+}
+
+
+.paymentLink {
+  color: var(--brand-primary);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.paymentLink:hover, .paymentLink:focus-visible {
+  color: var(--wizen-primary-strong);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}

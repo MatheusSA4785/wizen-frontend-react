@@ -1,0 +1,291 @@
+/* WIZEN - estilos de ownership de ticket/TicketControls. */
+
+.adminControls {
+  border: 1px solid var(--wizen-border);
+}
+
+.adminControlHeader {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.adminControlHeader h3 {
+  margin: 0;
+  font-size: 14px;
+}
+
+.adminControlHeader p {
+  margin: 3px 0 0;
+  color: var(--wizen-text-secondary);
+  font-size: 0.75rem;
+}
+
+.adminControlHeader > span {
+  font-size: 0.75rem;
+  color: var(--wizen-primary);
+}
+
+.controlBlock {
+  margin-top: 13px;
+  padding-top: 13px;
+  border-top: 1px solid var(--wizen-border);
+}
+
+.controlBlock > span {
+  display: block;
+  margin-bottom: 7px;
+  font-size: 0.75rem;
+  font-weight: var(--weight-bold);
+}
+
+.gravityActions,
+.statusActions {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.gravityActions button {
+  border: 1px solid var(--wizen-border);
+  border-radius: 8px;
+  background: var(--wizen-surface);
+  font: inherit;
+  font-size: 0.75rem;
+  font-weight: var(--weight-bold);
+  cursor: pointer;
+}
+
+.gravityActions button small {
+  display: block;
+  font-weight: 700;
+}
+
+.gravityActions button[data-selected="true"] {
+  border-color: var(--wizen-primary);
+  box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.12);
+}
+
+.statusActions button {
+  border: 1px solid
+    color-mix(in srgb, var(--wizen-primary) 30%, var(--wizen-border));
+  border-radius: 8px;
+  background: var(--wizen-primary-soft);
+  font: inherit;
+  font-size: 0.75rem;
+  font-weight: var(--weight-bold);
+  cursor: pointer;
+}
+
+.statusActions button[data-danger="true"] {
+  border-color: color-mix(in srgb, var(--wizen-danger) 35%, var(--wizen-border));
+  background: var(--wizen-danger-soft);
+  color: var(--wizen-danger);
+}
+
+.adminControls {
+  border-color: var(--wizen-widget-border);
+  border-radius: var(--wizen-widget-radius);
+  box-shadow: var(--wizen-widget-shadow);
+}
+
+.adminControls {
+  background: linear-gradient(
+    180deg,
+    color-mix(
+      in srgb,
+      var(--wizen-surface) 98%,
+      var(--color-surface-raised) 2%
+    ),
+    var(--wizen-surface)
+  );
+}
+
+.adminControls > :first-child {
+  margin-top: 0;
+}
+
+.gravityActions button {
+  transition:
+    transform 0.16s ease,
+    box-shadow 0.16s ease,
+    border-color 0.16s ease,
+    background-color 0.16s ease,
+    color 0.16s ease;
+}
+
+.statusActions button {
+  min-width: max-content;
+  transition:
+    transform 0.16s ease,
+    box-shadow 0.16s ease,
+    border-color 0.16s ease,
+    background-color 0.16s ease,
+    color 0.16s ease;
+}
+
+.gravityActions button:not(:disabled):hover {
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.1);
+}
+
+.statusActions button:not(:disabled):hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.1);
+}
+
+:root[data-theme="dark"] .adminControls,
+:root[data-theme="system"][data-system-theme="dark"] .adminControls {
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--wizen-surface) 96%, var(--color-surface-3) 4%),
+    var(--wizen-surface)
+  );
+}
+
+@media (max-width: 760px) {
+  .adminControls {
+    border-radius: 12px;
+  }
+
+  .gravityActions {
+    display: grid;
+  }
+
+  .statusActions {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+
+  .statusActions button {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .adminControlHeader {
+    align-items: stretch;
+    flex-direction: column;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gravityActions button,
+  .statusActions button {
+    transition: none;
+    transform: none;
+  }
+}
+
+.adminControls {
+  padding: 20px;
+}
+
+.gravityActions {
+  align-items: stretch;
+  gap: 9px;
+}
+
+.gravityActions button {
+  min-width: 86px;
+  min-height: 58px;
+  padding: 8px 12px;
+  color: var(--wizen-text);
+  border-width: 1px;
+  box-shadow: none;
+}
+
+.gravityActions button > span {
+  display: grid;
+  place-items: center;
+  gap: 2px;
+  line-height: 1.05;
+}
+
+.gravityActions button small {
+  max-width: 82px;
+  color: inherit;
+  font-size: 0.75rem;
+  line-height: 1.1;
+}
+
+.gravityActions button[data-g="1"] {
+  --gravity-accent: var(--severity-1-accent);
+  --gravity-bg: var(--severity-1-bg);
+  --gravity-fg: var(--severity-1-fg);
+  --gravity-border: var(--severity-1-border);
+  background: var(--gravity-bg);
+  border-color: var(--gravity-border);
+  color: var(--gravity-fg);
+}
+
+.gravityActions button[data-g="2"] {
+  --gravity-accent: var(--severity-2-accent);
+  --gravity-bg: var(--severity-2-bg);
+  --gravity-fg: var(--severity-2-fg);
+  --gravity-border: var(--severity-2-border);
+  background: var(--gravity-bg);
+  border-color: var(--gravity-border);
+  color: var(--gravity-fg);
+}
+
+.gravityActions button[data-g="3"] {
+  --gravity-accent: var(--severity-3-accent);
+  --gravity-bg: var(--severity-3-bg);
+  --gravity-fg: var(--severity-3-fg);
+  --gravity-border: var(--severity-3-border);
+  background: var(--gravity-bg);
+  border-color: var(--gravity-border);
+  color: var(--gravity-fg);
+}
+
+.gravityActions button[data-g="4"] {
+  --gravity-accent: var(--severity-4-accent);
+  --gravity-bg: var(--severity-4-bg);
+  --gravity-fg: var(--severity-4-fg);
+  --gravity-border: var(--severity-4-border);
+  background: var(--gravity-bg);
+  border-color: var(--gravity-border);
+  color: var(--gravity-fg);
+}
+
+.gravityActions button[data-g="5"] {
+  --gravity-accent: var(--severity-5-accent);
+  --gravity-bg: var(--severity-5-bg);
+  --gravity-fg: var(--severity-5-fg);
+  --gravity-border: var(--severity-5-border);
+  background: var(--gravity-bg);
+  border-color: var(--gravity-border);
+  color: var(--gravity-fg);
+}
+
+.gravityActions button[aria-pressed="true"] {
+  background: var(--gravity-accent);
+  border-color: var(--gravity-accent);
+  color: var(--severity-on-accent);
+  box-shadow: 0 0 0 3px
+    color-mix(in srgb, var(--gravity-accent) 20%, transparent);
+}
+
+.gravityActions button:not(:disabled):hover {
+  border-color: var(--gravity-accent);
+  transform: translateY(-1px);
+}
+
+.statusActions {
+  gap: 9px;
+}
+
+.statusActions button {
+  min-height: 44px;
+  padding: 9px 15px;
+  color: var(--wizen-primary-strong);
+}
+
+@media (max-width: 760px) {
+  .gravityActions {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .gravityActions button {
+    width: 100%;
+    min-width: 0;
+  }
+}

@@ -1,0 +1,105 @@
+/*
+ * Define estilos CSS Module de propriedade de form Page, mantendo escopo local para a composição visual correspondente.
+ * Efeitos observáveis: processamento de arquivos/FormData.
+ */
+.page { min-height: 100vh; min-height: 100dvh; background: var(--color-bg); color: var(--color-text); }
+.pageContent { width: min(100%, 980px); margin: 0 auto; padding: 7.5rem 1rem 4rem; }
+.embeddedCard { width: 100%; }
+.headerArea { display: grid; gap: .5rem; margin-bottom: 1rem; }
+.headerArea p, .formHeading p { margin: 0; color: var(--color-text-2); line-height: 1.6; }
+.formCard {
+  display: grid;
+  gap: 1.25rem;
+  padding: clamp(1rem, 3vw, 1.5rem);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-md);
+}
+.formHeading { display: grid; gap: .35rem; padding-bottom: 1rem; border-bottom: 1px solid var(--color-divider); }
+.group { min-width: 0; display: grid; gap: 1rem; }
+.personalGrid, .deviceGrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.sessionHint {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem;
+  padding: .75rem .85rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-2);
+  color: var(--color-text-2);
+  font-size: .8rem;
+}
+.sessionHint strong { min-width: 0; overflow-wrap: anywhere; color: var(--color-text); }
+.attachments { display: grid; gap: 1rem; }
+.attachmentsHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.attachmentsCopy {
+  display: grid;
+  gap: .25rem;
+  min-width: 0;
+}
+.attachmentsTitle {
+  display: block;
+  margin: 0;
+  color: var(--color-text);
+  font-size: 1rem;
+  font-weight: var(--weight-bold);
+  line-height: 1.3;
+}
+.attachmentsHint {
+  display: block;
+  margin: 0;
+  color: var(--color-text-2);
+  font-size: .8rem;
+  line-height: 1.45;
+}
+.uploadButton { flex: 0 0 auto; width: fit-content; }
+.fileList { display: grid; gap: .55rem; margin: 0; padding: 0; list-style: none; }
+.fileInfo {
+  min-width: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: .75rem;
+  padding: .7rem .8rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-2);
+}
+.fileInfo > div { min-width: 0; display: grid; gap: .1rem; }
+.fileInfo strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fileInfo small { color: var(--color-text-3); }
+.removeFileButton { min-width: 36px; min-height: 36px; padding: 0 .55rem; }
+.emptyAttachments { padding: .85rem; border: 1px dashed var(--color-border-strong); border-radius: var(--radius-sm); color: var(--color-text-3); text-align: center; }
+.formActions { display: flex; align-items: center; justify-content: flex-end; gap: .65rem; padding-top: .25rem; }
+.submitButton { min-width: 180px; }
+.secondaryButton { min-width: 130px; }
+
+.loading { min-height: 55vh; display: grid; place-items: center; align-content: center; gap: .75rem; color: var(--color-text-2); }
+.loadingSpinner { width: 34px; height: 34px; border: 3px solid var(--color-border); border-top-color: var(--color-primary); border-radius: 50%; animation: form-spin .75s linear infinite; }
+@keyframes form-spin { to { transform: rotate(360deg); } }
+
+@media (max-width: 760px) {
+  .pageContent { padding-top: 6.5rem; }
+  .personalGrid, .deviceGrid { grid-template-columns: 1fr; }
+  .attachmentsHeader { align-items: stretch; flex-direction: column; }
+  .uploadButton { width: 100%; }
+  .formActions { flex-wrap: wrap; }
+  .formActions > *, .submitButton, .secondaryButton { flex: 1 1 180px; }
+}
+
+@media (max-width: 420px) {
+  .pageContent { padding-inline: .7rem; }
+  .formCard { padding: .9rem; border-radius: var(--radius-lg); }
+  .sessionHint { align-items: flex-start; flex-direction: column; }
+  .fileInfo { grid-template-columns: minmax(0,1fr) auto; }
+  .formActions { flex-direction: column-reverse; }
+  .formActions > *, .submitButton, .secondaryButton { width: 100%; flex: none; }
+}

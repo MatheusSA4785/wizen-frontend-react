@@ -1,0 +1,58 @@
+/*
+ * Define tokens CSS de brand surfaces consumidos pela fundação visual e pelos temas do design system.
+ */
+:root {
+  --brand-surface-bg: #06152f;
+  --brand-surface-bg-deep: #041126;
+  --brand-surface-fg: #ffffff;
+  --brand-surface-fg-muted: #dbe8ff;
+  --brand-surface-border: rgba(255, 255, 255, 0.24);
+  --brand-surface-overlay: linear-gradient(
+    90deg,
+    rgba(3, 12, 28, 0.78) 0%,
+    rgba(3, 12, 28, 0.5) 46%,
+    rgba(3, 12, 28, 0.18) 100%
+  );
+  --brand-surface-overlay-vertical: linear-gradient(
+    180deg,
+    rgba(3, 10, 24, 0.38) 0%,
+    rgba(3, 10, 24, 0.12) 34%,
+    rgba(3, 10, 24, 0.5) 100%
+  );
+  --brand-accent: #2f5cff;
+  --brand-accent-hover: #224ee8;
+  --brand-on-accent: #ffffff;
+  --brand-surface-fg-subtle: #9cb6dc;
+  --brand-surface-focus: #a9c7ff;
+  --brand-surface-badge-fg: #acd0ff;
+  --brand-card-light-bg: #ffffff;
+  --brand-card-light-fg: #102039;
+  --brand-card-light-muted: #44556d;
+  --brand-avatar-gradient: linear-gradient(135deg, #2563eb, #06b6d4);
+  --brand-sidebar-gradient: linear-gradient(
+    180deg,
+    #0b1930 0%,
+    #071426 52%,
+    #06101e 100%
+  );
+  --brand-sidebar-pill-fg: #c7dbff;
+  --brand-sidebar-nav-fg: #c8d4e6;
+  --brand-sidebar-nav-fg-hover: #f8fbff;
+  --brand-sidebar-nav-active-bg: linear-gradient(
+    135deg,
+    #3477f4 0%,
+    #2563eb 100%
+  );
+  --brand-sidebar-footer-title: #f8fafc;
+  --brand-sidebar-footer-role: #8fbaff;
+  --brand-sidebar-footer-meta: #8190a7;
+  --brand-sidebar-icon-fg: #62a5ff;
+  --brand-sidebar-icon-fg-hover: #8bc0ff;
+  --brand-surface-slate: #0f172a;
+  --brand-surface-slate-fg: #cbd5e1;
+  --brand-ticket-hero-gradient: linear-gradient(135deg, #0f172a, #102b5e);
+  --brand-ticket-hero-badge-fg: #1d4ed8;
+  --brand-terminal-fg: #dbeafe;
+  --brand-terminal-key: #93c5fd;
+  --brand-terminal-value: #f8fafc;
+}

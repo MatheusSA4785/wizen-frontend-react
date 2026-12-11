@@ -1,0 +1,46 @@
+/*
+ * Define tokens CSS de light consumidos pela fundação visual e pelos temas do design system.
+ */
+:root,
+:root[data-theme="light"],
+:root[data-theme="system"][data-system-theme="light"] {
+  color-scheme: light;
+  --color-bg: #f3f6fa;
+  --color-bg-subtle: #edf2f7;
+  --color-surface: #ffffff;
+  --color-surface-raised: #ffffff;
+  --color-surface-overlay: #ffffff;
+  --color-surface-2: #f8fafc;
+  --color-surface-3: #eef3f8;
+  --color-elevated: var(--color-surface-raised);
+  --color-input: #ffffff;
+
+  --color-text: #0d1b2d;
+  --color-text-secondary: #41566e;
+  --color-text-muted: #5f6f85;
+  --color-text-inverse: #f8fbff;
+  --color-text-2: var(--color-text-secondary);
+  --color-text-3: var(--color-text-muted);
+
+  --color-border: #d4deea;
+  --color-border-strong: #aebed0;
+  --color-divider: #e4ebf3;
+
+  --color-primary: #2563eb;
+  --color-primary-hover: #1f56cf;
+  --color-primary-active: #1749b7;
+  --color-primary-strong: var(--color-primary-active);
+  --color-primary-soft: #e8f0ff;
+  --color-primary-softer: #f4f7ff;
+
+  --color-success-soft: #e7f7ef;
+  --color-warning-soft: #fff4d6;
+  --color-danger-soft: #feebed;
+  --color-info-soft: #e5f5fc;
+  --color-overlay: rgba(6, 16, 31, 0.58);
+
+  --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.045);
+  --shadow-sm: 0 6px 18px rgba(15, 23, 42, 0.065);
+  --shadow-md: 0 16px 38px rgba(15, 23, 42, 0.1);
+  --shadow-lg: 0 28px 72px rgba(15, 23, 42, 0.19);
+}

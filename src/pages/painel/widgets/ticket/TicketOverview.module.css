@@ -1,0 +1,155 @@
+/* WIZEN - estilos de ownership de ticket/TicketOverview. */
+
+.detailHero {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 18px;
+  border-radius: 12px;
+  background: var(--brand-ticket-hero-gradient);
+  color: var(--brand-surface-fg);
+}
+
+.detailHero h2 {
+  margin: 8px 0 5px;
+  font-size: 19px;
+}
+
+.detailHero p {
+  margin: 0;
+  color: var(--brand-surface-slate-fg);
+  font-size: 0.75rem;
+  line-height: 1.5;
+}
+
+.problemBox {
+  padding: 16px;
+  border: 1px solid var(--wizen-border);
+}
+
+.deadlineStrip {
+  padding: 16px;
+  border: 1px solid var(--wizen-border);
+  background: var(--wizen-surface);
+}
+
+.problemBox > span {
+  color: var(--wizen-text-secondary);
+  font-size: 0.75rem;
+  font-weight: var(--weight-bold);
+  text-transform: uppercase;
+}
+
+.problemBox p {
+  margin: 7px 0 0;
+  font-size: 12px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+}
+
+.deadlineStrip {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.deadlineStrip div {
+  padding: 8px;
+  border-radius: 8px;
+}
+
+.deadlineStrip span,
+.deadlineStrip strong {
+  display: block;
+}
+
+.deadlineStrip span {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+}
+
+.deadlineStrip strong {
+  margin-top: 3px;
+  font-size: 0.75rem;
+}
+
+@media (max-width: 599px) {
+  .detailHero {
+    grid-template-columns: 1fr;
+  }
+
+  .detailHero {
+    flex-direction: column;
+  }
+
+  .deadlineStrip {
+    grid-template-columns: 1fr;
+  }
+}
+
+.problemBox,
+.deadlineStrip {
+  border-color: var(--wizen-widget-border);
+  border-radius: var(--wizen-widget-radius);
+  box-shadow: var(--wizen-widget-shadow);
+}
+
+.problemBox {
+  background: linear-gradient(
+    180deg,
+    color-mix(
+      in srgb,
+      var(--wizen-surface) 98%,
+      var(--color-surface-raised) 2%
+    ),
+    var(--wizen-surface)
+  );
+}
+
+.problemBox > :first-child {
+  margin-top: 0;
+}
+
+.deadlineStrip {
+  min-width: 0;
+}
+
+.deadlineStrip div {
+  border: 1px solid color-mix(in srgb, var(--wizen-border) 82%, transparent);
+  background: var(--wizen-widget-muted-bg);
+}
+
+.deadlineStrip strong {
+  color: var(--wizen-text);
+}
+
+.deadlineStrip span {
+  color: var(--wizen-text-secondary);
+}
+
+:root[data-theme="dark"] .problemBox,
+:root[data-theme="system"][data-system-theme="dark"] .problemBox {
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--wizen-surface) 96%, var(--color-surface-3) 4%),
+    var(--wizen-surface)
+  );
+}
+
+@media (max-width: 760px) {
+  .problemBox,
+  .deadlineStrip {
+    border-radius: 12px;
+  }
+}
+
+.detailHero h2 {
+  color: var(--brand-surface-fg);
+}
+
+.detailHeroStatusBadge {
+  border-color: rgba(191, 219, 254, 0.9);
+  background: rgba(248, 250, 252, 0.96);
+  color: var(--brand-ticket-hero-badge-fg);
+}

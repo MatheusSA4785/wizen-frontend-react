@@ -1,0 +1,116 @@
+/*
+ * Define estilos CSS Module de propriedade de primitives, mantendo escopo local para a composição visual correspondente.
+ */
+.text {
+  margin: 0;
+  color: var(--color-text);
+  line-height: var(--line-body);
+}
+.muted {
+  color: var(--color-text-muted);
+}
+.inverse {
+  color: var(--color-text-inverse);
+}
+.heading {
+  margin: 0;
+  color: var(--color-text);
+  line-height: var(--line-heading);
+  letter-spacing: -0.02em;
+}
+.pageTitle {
+  font-size: var(--font-size-h1);
+  font-weight: var(--weight-bold);
+}
+.sectionTitle {
+  font-size: var(--font-size-h2);
+  font-weight: var(--weight-semibold);
+}
+.badge {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 2px 10px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface-2);
+  color: var(--color-text);
+  font-size: var(--font-size-small);
+  font-weight: var(--weight-semibold);
+}
+.severity1 {
+  --s-fg: var(--severity-1-fg);
+  --s-bg: var(--severity-1-bg);
+  --s-border: var(--severity-1-border);
+}
+.severity2 {
+  --s-fg: var(--severity-2-fg);
+  --s-bg: var(--severity-2-bg);
+  --s-border: var(--severity-2-border);
+}
+.severity3 {
+  --s-fg: var(--severity-3-fg);
+  --s-bg: var(--severity-3-bg);
+  --s-border: var(--severity-3-border);
+}
+.severity4 {
+  --s-fg: var(--severity-4-fg);
+  --s-bg: var(--severity-4-bg);
+  --s-border: var(--severity-4-border);
+}
+.severity5 {
+  --s-fg: var(--severity-5-fg);
+  --s-bg: var(--severity-5-bg);
+  --s-border: var(--severity-5-border);
+}
+.severity {
+  color: var(--s-fg);
+  background: var(--s-bg);
+  border-color: var(--s-border);
+}
+.surface {
+  min-width: 0;
+  background: var(--color-surface);
+  color: var(--color-text);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+}
+.card {
+  box-shadow: var(--shadow-sm);
+}
+.spinner {
+  width: 1.25rem;
+  aspect-ratio: 1;
+  border: 2px solid color-mix(in srgb, currentColor 25%, transparent);
+  border-top-color: currentColor;
+  border-radius: 50%;
+  animation: spin var(--motion-normal) linear infinite;
+}
+.skeleton {
+  border-radius: var(--radius-sm);
+  min-height: 1rem;
+  background: linear-gradient(
+    90deg,
+    var(--color-surface-2),
+    var(--color-surface-3),
+    var(--color-surface-2)
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.4s ease infinite;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes shimmer {
+  to {
+    background-position: -200% 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .spinner,
+  .skeleton {
+    animation: none;
+  }
+}

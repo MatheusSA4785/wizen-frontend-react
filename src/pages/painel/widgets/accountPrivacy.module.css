@@ -1,0 +1,400 @@
+/* WIZEN - Account, privacy and general account panels.
+   Generated from the approved modular refactor; each selector belongs to this responsibility only. */
+
+.bigAvatar {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--brand-avatar-gradient);
+  color: var(--brand-surface-fg);
+  font-weight: var(--weight-bold);
+}
+
+.summaryGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+.summaryGrid article {
+  padding: 18px;
+  border: 1px solid var(--wizen-border);
+  border-radius: 12px;
+  background: var(--wizen-surface);
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+}
+
+.summaryGrid span {
+  display: block;
+  color: var(--wizen-text-secondary);
+  font-size: 0.75rem;
+  font-weight: var(--weight-bold);
+}
+
+.summaryGrid strong {
+  display: block;
+  margin: 6px 0 2px;
+  font-size: 30px;
+  line-height: 1;
+  color: var(--wizen-text);
+}
+
+.summaryGrid small {
+  color: var(--wizen-text-secondary);
+  font-size: 0.75rem;
+}
+
+.filterBar > div:first-child {
+  display: flex;
+  flex-direction: column;
+}
+
+.filterBar strong {
+  font-size: 12px;
+}
+
+.filterBar span {
+  color: var(--wizen-text-secondary);
+  font-size: 0.75rem;
+}
+
+.gravityFilters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.gravityFilters button {
+  min-height: 36px;
+  min-width: 42px;
+  padding: 0 10px;
+  border: 1px solid var(--wizen-border);
+  border-radius: 8px;
+  background: var(--wizen-surface);
+  color: var(--wizen-text-secondary);
+  font: inherit;
+  font-size: 0.75rem;
+  font-weight: var(--weight-bold);
+  cursor: pointer;
+}
+
+.gravityFilters button:hover {
+  border-color: var(--wizen-primary);
+}
+
+.gravityFilters button[data-g="1"] {
+  background: var(--severity-1-bg);
+  color: var(--severity-1-fg);
+  border-color: var(--severity-1-border);
+}
+
+.gravityFilters button[data-g="2"] {
+  background: var(--severity-2-bg);
+  color: var(--severity-2-fg);
+  border-color: var(--severity-2-border);
+}
+
+.gravityFilters button[data-g="3"] {
+  background: var(--severity-3-bg);
+  color: var(--severity-3-fg);
+  border-color: var(--severity-3-border);
+}
+.gravityFilters button[data-g="4"] {
+  background: var(--severity-4-bg);
+  color: var(--severity-4-fg);
+  border-color: var(--severity-4-border);
+}
+
+.gravityFilters button[data-g="5"] {
+  background: var(--severity-5-bg);
+  color: var(--severity-5-fg);
+  border-color: var(--severity-5-border);
+}
+
+.filterActive {
+  border-color: var(--color-primary);
+  box-shadow: var(--focus-ring);
+}
+
+.rulesGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+.rulesGrid article {
+  padding: 14px;
+  border-radius: 10px;
+}
+
+.rulesGrid strong {
+  font-size: 12px;
+}
+
+.rulesGrid p {
+  margin: 6px 0 0;
+  color: var(--wizen-text-secondary);
+  font-size: 0.75rem;
+  line-height: 1.5;
+}
+
+.statesReferenceGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+
+.statesReferenceGrid article {
+  display: flex;
+  gap: 10px;
+  padding: 10px;
+  border: 1px solid var(--wizen-border);
+  border-radius: 9px;
+  background: var(--wizen-surface);
+}
+
+.statesReferenceGrid article[data-terminal="true"] {
+  background: var(--wizen-bg);
+  border-style: dashed;
+}
+
+.statesReferenceGrid > article > span {
+  flex: 0 0 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  border-radius: 8px;
+  background: var(--wizen-primary-soft);
+  color: var(--wizen-primary);
+  font-size: 0.75rem;
+  font-weight: var(--weight-bold);
+}
+
+.statesReferenceGrid strong,
+.statesReferenceGrid code,
+.statesReferenceGrid p {
+  display: block;
+}
+
+.statesReferenceGrid strong {
+  font-size: 0.75rem;
+}
+
+.statesReferenceGrid code {
+  margin-top: 2px;
+  color: var(--wizen-text-secondary);
+  font-size: 0.75rem;
+  overflow-wrap: anywhere;
+}
+
+.statesReferenceGrid p {
+  margin: 4px 0 0;
+  color: var(--wizen-text-secondary);
+  font-size: 0.75rem;
+}
+
+.newAtendimentoShell {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 980px;
+}
+
+.accountCard {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 14px 0;
+}
+
+.bigAvatar {
+  width: 62px;
+  height: 62px;
+  font-size: 20px;
+}
+
+.accountCard > div:last-child {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.accountCard strong {
+  font-size: 15px;
+}
+
+.accountCard span {
+  font-size: 12px;
+  color: var(--wizen-text-secondary);
+}
+
+.accountCard small {
+  font-size: 0.75rem;
+  color: var(--wizen-text-secondary);
+}
+
+.loadingScreen {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 12px;
+  background: var(--brand-surface-slate);
+  color: var(--brand-surface-fg);
+  font-size: 13px;
+  font-weight: var(--weight-bold);
+}
+
+.loadingMark {
+  width: 38px;
+  height: 38px;
+  border: 4px solid rgba(255, 255, 255, 0.18);
+  border-top-color: var(--wizen-primary);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@media (max-width: 1199px) {
+  .summaryGrid,
+  .rulesGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 599px) {
+  .summaryGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .filterBar {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .statesReferenceGrid,
+  .rulesGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.accountCard {
+  background: var(--wizen-surface);
+}
+
+.rulesGrid > article,
+.summaryGrid > article {
+  border: 1px solid var(--wizen-line);
+  border-radius: var(--wizen-radius-lg, 18px);
+  background: var(--wizen-surface);
+  box-shadow: var(--wizen-shadow-sm, 0 8px 24px rgba(15, 23, 42, 0.06));
+}
+
+.filterBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+  padding: 14px;
+  border: 1px solid var(--wizen-border);
+  border-radius: 14px;
+  background: var(--wizen-surface-subtle);
+}
+
+.rulesGrid,
+.statesReferenceGrid {
+  min-width: 0;
+}
+
+.rulesGrid article {
+  border: 1px solid color-mix(in srgb, var(--wizen-border) 82%, transparent);
+  background: var(--wizen-widget-muted-bg);
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+
+/* ============================================================
+ * SEGURANÇA DA CONTA
+ * ============================================================ */
+
+/**
+ * Bloco de estado e ação da proteção em duas etapas.
+ */
+.securityAction {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 16px;
+  margin-top: 14px;
+  padding: 16px;
+  border: 1px solid var(--wizen-border);
+  border-radius: var(--wizen-radius-lg, 18px);
+  background: var(--wizen-widget-muted-bg);
+}
+
+.securityStatus {
+  display: grid;
+  gap: 5px;
+  min-width: 0;
+}
+
+.securityStatus strong {
+  color: var(--wizen-text);
+  font-size: 0.75rem;
+  font-weight: var(--weight-bold);
+}
+
+.securityStatus span {
+  color: var(--wizen-text-secondary);
+  font-size: 0.75rem;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+.twoFactorIntro {
+  display: grid;
+  gap: 8px;
+  padding: 14px 16px;
+  border: 1px solid var(--wizen-border);
+  border-radius: var(--wizen-radius-md, 12px);
+  background: var(--wizen-widget-muted-bg);
+}
+
+.twoFactorIntro strong {
+  color: var(--wizen-text);
+  font-size: 0.75rem;
+  font-weight: var(--weight-bold);
+}
+
+.twoFactorIntro p {
+  margin: 0;
+  color: var(--wizen-text-secondary);
+  font-size: 0.75rem;
+  line-height: 1.6;
+}
+
+.twoFactorForm {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+}
+
+.twoFactorForm > * {
+  min-width: 0;
+}
+
+@media (max-width: 680px) {
+  .securityAction {
+    grid-template-columns: 1fr;
+  }
+
+  .securityAction > button {
+    width: 100%;
+  }
+}

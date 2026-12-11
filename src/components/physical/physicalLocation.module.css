@@ -1,0 +1,105 @@
+/*
+ * Define estilos CSS Module de propriedade de physical Location, mantendo escopo local para a composição visual correspondente.
+ */
+.notice {
+  min-width: 0;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.9rem;
+  padding: 1rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  color: var(--color-text);
+  box-shadow: var(--shadow-xs);
+}
+.icon {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border-radius: 0.8rem;
+  background: var(--color-primary-soft);
+  color: var(--color-primary-strong);
+  font-size: 1.1rem;
+  font-weight: var(--weight-bold);
+}
+.content {
+  min-width: 0;
+  display: grid;
+  gap: 0.38rem;
+}
+.content > strong {
+  font-size: 0.95rem;
+}
+.content > p,
+.content address {
+  margin: 0;
+  color: var(--color-text-2);
+  font-size: 0.8rem;
+  line-height: 1.5;
+  font-style: normal;
+  overflow-wrap: anywhere;
+}
+.eyebrow {
+  color: var(--color-primary-strong);
+  font-size: 0.75rem;
+  font-weight: var(--weight-bold);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.locationLine {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 0.6rem;
+  margin-top: 0.15rem;
+}
+.locationLine b {
+  font-size: 0.82rem;
+}
+.locationLine span {
+  color: var(--color-text-3);
+  font-size: 0.75rem;
+}
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 0.8rem;
+  color: var(--color-text-3);
+  font-size: 0.75rem;
+}
+.mapLink {
+  width: fit-content;
+  margin-top: 0.15rem;
+  color: var(--color-primary-strong);
+  font-size: 0.76rem;
+  font-weight: var(--weight-semibold);
+}
+.unconfigured {
+  padding: 0.55rem 0.65rem;
+  border-radius: 0.55rem;
+  background: var(--color-warning-soft);
+  color: var(--warning);
+}
+.compact {
+  padding: 0.75rem;
+  gap: 0.7rem;
+}
+.compact .icon {
+  width: 34px;
+  height: 34px;
+}
+.compact .content > p {
+  font-size: 0.76rem;
+}
+
+@media (max-width: 599px) {
+  .notice {
+    grid-template-columns: 1fr;
+  }
+  .icon {
+    width: 36px;
+    height: 36px;
+  }
+}

@@ -1,0 +1,53 @@
+/*
+ * Define tokens CSS de severity consumidos pela fundação visual e pelos temas do design system.
+ */
+:root,
+:root[data-theme="light"],
+:root[data-theme="system"][data-system-theme="light"] {
+  --severity-on-accent: #ffffff;
+  --severity-1-accent: #23865d;
+  --severity-1-fg: #14593f;
+  --severity-1-bg: #e8f7ef;
+  --severity-1-border: #9dd6bd;
+  --severity-2-accent: #3877ba;
+  --severity-2-fg: #22568e;
+  --severity-2-bg: #eaf3fd;
+  --severity-2-border: #aacced;
+  --severity-3-accent: #9a6a00;
+  --severity-3-fg: #6b4900;
+  --severity-3-bg: #fff5d8;
+  --severity-3-border: #e9ca72;
+  --severity-4-accent: #c75b22;
+  --severity-4-fg: #8b3b12;
+  --severity-4-bg: #fff0e7;
+  --severity-4-border: #efb590;
+  --severity-5-accent: #c3343f;
+  --severity-5-fg: #87212a;
+  --severity-5-bg: #fdebed;
+  --severity-5-border: #efa4aa;
+}
+
+:root[data-theme="dark"],
+:root[data-theme="system"][data-system-theme="dark"] {
+  --severity-on-accent: #07111f;
+  --severity-1-accent: #72d7aa;
+  --severity-1-fg: #a8e8ca;
+  --severity-1-bg: rgba(60, 169, 119, 0.15);
+  --severity-1-border: rgba(114, 215, 170, 0.42);
+  --severity-2-accent: #7db7f0;
+  --severity-2-fg: #b7d8f7;
+  --severity-2-bg: rgba(73, 135, 198, 0.16);
+  --severity-2-border: rgba(125, 183, 240, 0.42);
+  --severity-3-accent: #ebc45f;
+  --severity-3-fg: #f4d98f;
+  --severity-3-bg: rgba(193, 145, 28, 0.15);
+  --severity-3-border: rgba(235, 196, 95, 0.42);
+  --severity-4-accent: #f3a06f;
+  --severity-4-fg: #f9c2a1;
+  --severity-4-bg: rgba(203, 94, 43, 0.16);
+  --severity-4-border: rgba(243, 160, 111, 0.44);
+  --severity-5-accent: #ff918c;
+  --severity-5-fg: #ffc0bc;
+  --severity-5-bg: rgba(214, 70, 76, 0.16);
+  --severity-5-border: rgba(255, 145, 140, 0.45);
+}

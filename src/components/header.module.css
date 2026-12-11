@@ -1,0 +1,246 @@
+/*
+ * Define estilos CSS Module de propriedade de header, mantendo escopo local para a composição visual correspondente.
+ */
+.header {
+  position: relative;
+  z-index: var(--layer-sticky);
+  width: 100%;
+  min-height: 76px;
+  display: flex;
+  align-items: center;
+  padding-inline: clamp(20px, 5vw, 72px);
+  border-bottom: 1px solid transparent;
+  transition:
+    background var(--motion-normal) var(--ease-standard),
+    border-color var(--motion-normal) var(--ease-standard),
+    box-shadow var(--motion-normal) var(--ease-standard);
+}
+
+.hero {
+  position: absolute;
+  inset: 0 0 auto;
+  padding-top: 20px;
+  background: transparent;
+  color: var(--brand-surface-fg);
+  border-bottom-color: transparent;
+}
+
+.hero .headerNav {
+  padding: 10px 24px;
+  border-radius: 16px;
+  background: rgba(4, 17, 38, 0.56);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(12px);
+}
+
+.surface {
+  background: var(--color-surface);
+  color: var(--color-text);
+  border-bottom-color: var(--color-divider);
+  box-shadow: var(--shadow-xs);
+}
+
+.headerNav {
+  width: min(100%, var(--public-content-max));
+  min-width: 0;
+  min-height: 64px;
+  margin-inline: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: clamp(20px, 4vw, 52px);
+}
+
+.logoLink {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  border-radius: var(--radius-sm);
+  text-decoration: none;
+}
+
+.logo {
+  width: clamp(118px, 11vw, 154px);
+  height: auto;
+  max-height: 48px;
+  object-fit: contain;
+  filter: drop-shadow(0 3px 12px rgba(0, 0, 0, 0.22));
+}
+
+.surface .logoLink {
+  padding: 6px 12px;
+  border-radius: var(--radius-md);
+  background: var(--brand-surface-bg);
+}
+
+:root[data-theme="dark"] .surface .logoLink,
+:root[data-theme="system"][data-system-theme="dark"] .surface .logoLink {
+  padding: 0;
+  background: transparent;
+}
+
+.surface .logo {
+  filter: none;
+}
+
+.navList {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: clamp(16px, 2.2vw, 30px);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.navList li {
+  display: flex;
+  min-width: 0;
+}
+.navList a {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding-inline: 2px;
+  border-radius: var(--radius-sm);
+  color: inherit;
+  font-size: 0.79rem;
+  font-weight: var(--weight-semibold);
+  letter-spacing: 0.055em;
+  text-decoration: none;
+  white-space: nowrap;
+  opacity: 0.94;
+}
+.navList a:hover {
+  opacity: 1;
+  text-decoration: underline;
+  text-underline-offset: 6px;
+}
+.hero .navList a {
+  color: var(--brand-surface-fg);
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+}
+.surface .navList a {
+  color: var(--color-text-secondary);
+}
+.surface .navList a:hover {
+  color: var(--color-primary-strong);
+}
+
+.accountLink {
+  font-weight: var(--weight-bold);
+}
+.hero .accountLink {
+  min-height: 38px;
+  padding-inline: 20px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+}
+.hero .accountLink:hover {
+  background: rgba(255, 255, 255, 0.2);
+  text-decoration: none;
+}
+.accountLink span {
+  font-size: 0.75rem;
+}
+
+.menuToggle {
+  display: none;
+}
+.hero .menuToggle {
+  border-color: var(--brand-surface-border);
+  background: rgba(5, 17, 38, 0.44);
+  color: var(--brand-surface-fg);
+  backdrop-filter: blur(10px);
+}
+
+.logoLink:focus-visible,
+.navList a:focus-visible,
+.menuToggle:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: var(--focus-offset);
+}
+.hero .logoLink:focus-visible,
+.hero .navList a:focus-visible,
+.hero .menuToggle:focus-visible {
+  outline-color: var(--brand-surface-focus);
+}
+
+@media (max-width: 800px) {
+  .header {
+    min-height: 68px;
+    padding-inline: 16px;
+  }
+  .headerNav {
+    min-height: 58px;
+  }
+  .logo {
+    width: 132px;
+  }
+  .menuToggle {
+    display: inline-grid;
+  }
+  .navList {
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    width: min(320px, calc(100vw - 32px));
+    display: none;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 2px;
+    padding: 10px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    background: var(--color-surface-overlay);
+    color: var(--color-text);
+    box-shadow: var(--shadow-lg);
+  }
+  .hero .navList {
+    border-color: var(--brand-surface-border);
+    background: rgba(4, 17, 38, 0.97);
+    color: var(--brand-surface-fg);
+  }
+  .navListOpen {
+    display: flex;
+  }
+  .navList li,
+  .navList a {
+    width: 100%;
+  }
+  .navList a {
+    justify-content: flex-start;
+    min-height: 46px;
+    padding-inline: 12px;
+    white-space: normal;
+  }
+  .hero .navList a {
+    color: var(--brand-surface-fg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .header {
+    transition: none;
+  }
+}
+@media (forced-colors: active) {
+  .header {
+    background: Canvas;
+    color: CanvasText;
+    border-bottom-color: CanvasText;
+  }
+  .hero .navList,
+  .surface .navList {
+    background: Canvas;
+    color: CanvasText;
+  }
+  .logo {
+    forced-color-adjust: none;
+  }
+}

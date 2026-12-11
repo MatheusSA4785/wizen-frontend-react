@@ -1,0 +1,454 @@
+/* WIZEN — listagem compacta e responsiva de atendimentos.
+   Cada atendimento usa Flexbox com wrap: quando faltar largura, os blocos
+   descem para a linha seguinte e o card cresce verticalmente, sem scroll horizontal. */
+
+.tableCard {
+  overflow: hidden;
+  container-type: inline-size;
+  container-name: attendance-list;
+  border: 1px solid var(--wizen-widget-border);
+  border-radius: var(--wizen-widget-radius);
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--wizen-surface) 98%, var(--color-surface-raised) 2%),
+    var(--wizen-surface)
+  );
+  box-shadow: var(--wizen-widget-shadow);
+}
+
+.tableHeading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 18px;
+  border-bottom: 1px solid var(--color-divider);
+}
+
+.tableHeading > div {
+  min-width: 0;
+}
+
+.tableHeading h2 {
+  margin: 0;
+  color: var(--wizen-text);
+  font-size: 15px;
+}
+
+.tableHeading span {
+  display: block;
+  max-width: 760px;
+  margin-top: 3px;
+  color: var(--wizen-text-secondary);
+  font-size: 0.75rem;
+  line-height: 1.45;
+}
+
+.tableHeading > strong {
+  flex: 0 0 auto;
+  padding: 6px 9px;
+  border: 1px solid var(--wizen-border);
+  border-radius: 999px;
+  background: var(--wizen-surface-subtle);
+  color: var(--wizen-text-secondary);
+  font-size: 0.75rem;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.tableLocation {
+  padding: 10px 18px 0;
+  color: var(--wizen-text-secondary);
+  font-size: 0.75rem;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.attendanceList {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+  margin: 0;
+  padding: 12px 14px 14px;
+  list-style: none;
+}
+
+.attendanceItem {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  column-gap: 12px;
+  min-width: 0;
+  padding: 12px 14px;
+  border: 1px solid var(--wizen-border);
+  border-radius: 12px;
+  background: var(--wizen-surface);
+  color: var(--wizen-text-secondary);
+  box-shadow: 0 4px 14px color-mix(in srgb, var(--color-text) 4%, transparent);
+  cursor: pointer;
+  transition:
+    border-color 0.16s ease,
+    background-color 0.16s ease,
+    box-shadow 0.16s ease,
+    transform 0.16s ease;
+}
+
+.attendanceItem:hover {
+  border-color: color-mix(in srgb, var(--wizen-primary) 28%, var(--wizen-border));
+  box-shadow: 0 8px 20px color-mix(in srgb, var(--color-text) 7%, transparent);
+  transform: translateY(-1px);
+}
+
+.selectedRow {
+  border-color: color-mix(in srgb, var(--wizen-primary) 46%, var(--wizen-border));
+  background: color-mix(in srgb, var(--color-primary-softer) 64%, var(--wizen-surface));
+  box-shadow:
+    inset 3px 0 var(--color-primary),
+    0 7px 18px color-mix(in srgb, var(--color-text) 6%, transparent);
+}
+
+.itemField {
+  min-width: 0;
+  align-self: center;
+}
+
+.protocolField {
+  flex: 1 1 130px;
+  min-width: 115px;
+}
+
+.severityField {
+  display: grid;
+  flex: 0 1 110px;
+  min-width: 96px;
+  justify-items: start;
+  gap: 5px;
+}
+
+.ownerField {
+  flex: 2 1 220px;
+  min-width: 180px;
+}
+
+.equipmentField {
+  flex: 1 1 150px;
+  min-width: 125px;
+}
+
+.openingField {
+  flex: 1 1 145px;
+  min-width: 138px;
+}
+
+.statusField {
+  flex: 1 1 185px;
+  min-width: 160px;
+}
+
+.actionsField {
+  flex: 0 0 auto;
+  width: max-content;
+  max-width: 100%;
+  margin-left: auto;
+}
+
+.itemField > strong,
+.itemField > small,
+.ownerFallback > strong,
+.ownerFallback > small {
+  display: block;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.itemField > strong,
+.ownerFallback > strong {
+  color: var(--wizen-text);
+  font-size: 12px;
+  line-height: 1.35;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.itemField > small,
+.ownerFallback > small {
+  margin-top: 3px;
+  color: var(--wizen-text-secondary);
+  font-size: 0.75rem;
+  line-height: 1.3;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.fieldLabel {
+  display: block;
+  margin: 0 0 4px;
+  color: var(--wizen-text-tertiary, var(--wizen-text-secondary));
+  font-size: 0.75rem;
+  font-weight: var(--weight-bold);
+  line-height: 1.2;
+  letter-spacing: 0.055em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.protocolField strong {
+  letter-spacing: 0.01em;
+}
+
+.ownerCard {
+  min-width: 0;
+  max-width: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  gap: 4px;
+}
+
+.ownerCard > span {
+  margin: 0 0 4px;
+  font-size: 0.75rem;
+  line-height: 1.2;
+  letter-spacing: 0.055em;
+  white-space: nowrap;
+}
+
+.ownerCard > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 2px 8px;
+  min-width: 0;
+}
+
+.ownerCard > div > strong {
+  grid-column: 1 / -1;
+  min-width: 0;
+  color: var(--wizen-text);
+  font-size: 12px;
+  line-height: 1.35;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ownerCard > div > span {
+  min-width: 0;
+  color: var(--wizen-text-secondary);
+  font-size: 0.75rem;
+  line-height: 1.3;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ownerCard > div > small {
+  color: var(--wizen-text-secondary);
+  font-size: 0.75rem;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+.ownerFallback {
+  min-width: 0;
+}
+
+.tableStatusCell {
+  display: grid;
+  justify-items: start;
+  gap: 4px;
+  min-width: 0;
+}
+
+.tableStatusCell > span {
+  max-width: 100%;
+  min-height: 26px;
+  padding-inline: 9px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tableStatusCell > small {
+  margin: 0;
+  color: var(--wizen-text-secondary);
+  font-size: 0.75rem;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+.detailsButton {
+  width: auto;
+  min-width: 104px;
+  min-height: 36px;
+  max-width: 100%;
+  padding-inline: 16px;
+  white-space: nowrap;
+}
+
+.emptyCell {
+  margin: 12px 14px 14px;
+  padding: 28px 18px;
+  border: 1px dashed var(--wizen-border);
+  border-radius: 12px;
+  background: var(--wizen-surface-subtle);
+  color: var(--color-text-muted);
+  font-size: 0.75rem;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 11px 16px;
+  border-top: 1px solid var(--color-divider);
+  background: var(--wizen-surface-subtle);
+}
+
+.pagination > span {
+  color: var(--wizen-text-secondary);
+  font-size: 0.75rem;
+  white-space: nowrap;
+}
+
+.paginationActions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 7px;
+}
+
+.paginationActions button {
+  min-width: max-content;
+  min-height: 34px;
+  padding: 0 11px;
+  border: 1px solid var(--wizen-border);
+  border-radius: 8px;
+  background: var(--wizen-surface);
+  color: var(--wizen-text-secondary);
+  font: inherit;
+  font-size: 0.75rem;
+  font-weight: var(--weight-bold);
+  cursor: pointer;
+  transition:
+    transform 0.16s ease,
+    box-shadow 0.16s ease,
+    border-color 0.16s ease,
+    background-color 0.16s ease,
+    color 0.16s ease;
+}
+
+.paginationActions button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.paginationActions button:not(:disabled):hover {
+  transform: translateY(-1px);
+  box-shadow: 0 7px 18px color-mix(in srgb, var(--color-text) 7%, transparent);
+}
+
+:root[data-theme="dark"] .tableCard,
+:root[data-theme="system"][data-system-theme="dark"] .tableCard {
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--wizen-surface) 96%, var(--color-surface-3) 4%),
+    var(--wizen-surface)
+  );
+}
+
+:root[data-theme="dark"] .attendanceItem,
+:root[data-theme="system"][data-system-theme="dark"] .attendanceItem {
+  border-color: color-mix(in srgb, var(--wizen-border) 82%, transparent);
+}
+
+:root[data-theme="dark"] .selectedRow,
+:root[data-theme="system"][data-system-theme="dark"] .selectedRow {
+  background: color-mix(in srgb, var(--wizen-primary) 18%, var(--wizen-surface));
+}
+
+@container attendance-list (max-width: 640px) {
+  .tableHeading {
+    align-items: flex-start;
+    flex-direction: column;
+    padding: 14px;
+  }
+
+  .tableHeading > strong {
+    align-self: flex-start;
+  }
+
+  .tableLocation {
+    padding: 9px 14px 0;
+  }
+
+  .attendanceList {
+    padding: 10px;
+  }
+
+  .attendanceItem {
+    align-items: flex-start;
+    gap: 12px;
+    padding: 12px;
+  }
+
+  .actionsField {
+    flex: 1 1 100%;
+    width: 100%;
+    margin-left: 0;
+  }
+
+  .detailsButton {
+    width: 100%;
+  }
+
+  .pagination {
+    align-items: stretch;
+    flex-direction: column;
+    padding: 11px 14px 13px;
+  }
+
+  .paginationActions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+  }
+
+  .paginationActions button {
+    width: 100%;
+    min-width: 0;
+  }
+}
+
+@container attendance-list (max-width: 420px) {
+  .protocolField,
+  .severityField,
+  .ownerField,
+  .equipmentField,
+  .openingField,
+  .statusField {
+    flex: 1 1 100%;
+    min-width: 0;
+  }
+
+  .paginationActions {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .attendanceItem,
+  .paginationActions button {
+    transition: none;
+    transform: none;
+  }
+}
